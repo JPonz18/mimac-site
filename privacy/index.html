@@ -61,7 +61,7 @@
   <div class="wrap">
     <p class="crumbs"><a href="/">Mimac</a><span>/</span>Privacy</p>
     <h1>Privacy policy</h1>
-    <p class="lead">Effective September 2026. This policy covers the Mimac iPad app, the Mimac Connect Mac app, and the mimac.ai website. It is short because there is little to say: Mimac does not collect data.</p>
+    <p class="lead">Effective December 2026. This policy covers the Mimac iPad app, the Mimac Connect Mac app, and the mimac.ai website. It is short because there is little to say: Mimac does not collect data.</p>
   </div>
 </section>
 <section class="page-body">
@@ -74,7 +74,7 @@
       <li>There are no accounts. You never sign in to anything of ours.</li>
       <li>There are no servers. We do not operate any service that your devices connect to, other than serving this website and the Mac app's update feed as static files.</li>
       <li>There are no analytics, no telemetry, no advertising identifiers and no third-party crash-reporting SDKs in either app.</li>
-      <li>Your screen, audio, clipboard, keyboard and mouse input, and microphone travel only between your own iPad and your own Mac, end-to-end encrypted. We cannot see them, and neither can anyone else.</li>
+      <li>Your screen, audio, clipboard, keyboard and mouse input, microphone and camera travel only between your own iPad and your own Mac, end-to-end encrypted. We cannot see them, and neither can anyone else.</li>
     </ul>
 
     <h2>What the apps handle, and where it goes</h2>
@@ -82,11 +82,12 @@
     <ul>
       <li><strong>Video</strong> of the Mac's display, encoded on the Mac and decoded on the iPad.</li>
       <li><strong>Audio</strong> from the Mac to the iPad, and, if you installed the optional Mimac Microphone component, audio from the iPad's microphone to the Mac.</li>
+      <li><strong>Camera</strong> video from the iPad to the Mac, only while an app on the Mac is using Mimac Camera and Mimac is on screen on the iPad.</li>
       <li><strong>Clipboard</strong> contents, synchronised in both directions. Content marked as concealed, such as passwords copied from a password manager, is not synchronised.</li>
       <li><strong>Keyboard, trackpad and touch input</strong> from the iPad to the Mac, including dictated text.</li>
       <li><strong>Screenshots</strong> you take with Mimac's gestures, placed on the Mac's clipboard.</li>
     </ul>
-    <p>All of it is encrypted end to end using keys that exist only on your two devices, established when you pair them with the six-digit code. On your local network the devices communicate directly. Away from home, they communicate through your own Tailscale network, which adds its own encryption. We never receive, store, relay or have access to any of this data.</p>
+    <p>All of it is encrypted end to end using keys that exist only on your two devices, established when you pair them with the six-digit code. On your local network the devices communicate directly. Away from home they also connect directly, using a port Mimac Connect asks your router to open, or through your own Tailscale network if you use one. We never receive, store, relay or have access to any of this data.</p>
 
     <h2>What is stored on your devices</h2>
     <ul>

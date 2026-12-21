@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mimac: Your Mac, at 120 fps, on the iPad Pro</title>
-<meta name="description" content="Remote desktop for iPad Pro and Magic Keyboard. The iPad's exact resolution at 120 fps, a second Mac desktop on a monitor, its camera as a Mac webcam. Free while we launch.">
+<meta name="description" content="Remote desktop for iPad Pro and Magic Keyboard. The iPad's exact resolution at 120 fps, a second Mac desktop on a monitor, its camera as a Mac webcam. Free for 7 days, then $49.99 once.">
 <link rel="canonical" href="https://mimac.ai/">
 <meta name="theme-color" content="#0B0D12">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -14,14 +14,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mimac">
 <meta property="og:title" content="Mimac: Your Mac, at 120 fps, on the iPad Pro">
-<meta property="og:description" content="Remote desktop for iPad Pro and Magic Keyboard. The iPad's exact resolution at 120 fps, a second Mac desktop on a monitor, its camera as a Mac webcam. Free while we launch.">
+<meta property="og:description" content="Remote desktop for iPad Pro and Magic Keyboard. The iPad's exact resolution at 120 fps, a second Mac desktop on a monitor, its camera as a Mac webcam. Free for 7 days, then $49.99 once.">
 <meta property="og:url" content="https://mimac.ai/">
 <meta property="og:image" content="https://mimac.ai/assets/og/home.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Mimac: Your Mac, at 120 fps, on the iPad Pro">
-<meta name="twitter:description" content="Remote desktop for iPad Pro and Magic Keyboard. The iPad's exact resolution at 120 fps, a second Mac desktop on a monitor, its camera as a Mac webcam. Free while we launch.">
+<meta name="twitter:description" content="Remote desktop for iPad Pro and Magic Keyboard. The iPad's exact resolution at 120 fps, a second Mac desktop on a monitor, its camera as a Mac webcam. Free for 7 days, then $49.99 once.">
 <meta name="twitter:image" content="https://mimac.ai/assets/og/home.png">
 <link rel="stylesheet" href="/assets/site.css?v=141a55f">
 <noscript><style>.nav-toggle{display:none!important}.menu{display:flex!important;position:static!important;flex-direction:row!important;flex-wrap:wrap;gap:.6rem 1.2rem!important;padding:0 0 .9rem!important;border:0!important;width:100%}.menu a{padding:0!important;border:0!important;font-size:.95rem!important}.nav-inner{flex-wrap:wrap}</style></noscript>
@@ -50,18 +50,18 @@
       "@type": "SoftwareApplication",
       "@id": "https://mimac.ai/#app",
       "name": "Mimac",
-      "alternateName": "Mimac: Remote Desktop for Mac",
+      "alternateName": "Mimac: Remote Display for Mac",
       "operatingSystem": "iPadOS",
       "applicationCategory": "UtilitiesApplication",
       "url": "https://mimac.ai/",
       "image": "https://mimac.ai/assets/og/home.png",
-      "description": "Mimac turns an iPad Pro and Magic Keyboard into the best display and input device a Mac mini or Mac Studio can have. Native resolution, 120 fps, real macOS trackpad gestures, lossless audio, no accounts, no relay servers, no subscription.",
+      "description": "Mimac turns an iPad Pro and Magic Keyboard into the best display and input device a Mac mini or Mac Studio can have. Native resolution, 120 fps, real macOS trackpad gestures, the iPad's mic and camera on the Mac, keyboard and trackpad for a Mac on Apple Vision Pro, no accounts, no relay servers, no subscription.",
       "softwareRequirements": "iPad with an M-series chip running iPadOS 26 or later; a Mac with Apple silicon running macOS 15 or later with the free Mimac Connect app.",
       "offers": {
         "@type": "Offer",
-        "price": "0",
+        "price": "49.99",
         "priceCurrency": "USD",
-        "category": "Free during the launch window and kept permanently; a one-time purchase of 49.99 USD afterwards"
+        "category": "One-time purchase after a free 7-day trial"
       },
       "author": {"@id": "https://mimac.ai/#org"}
     },
@@ -75,10 +75,12 @@
         {"@type": "Question", "name": "Can Mac apps use the iPad's camera?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Mimac Connect includes a camera extension, so your iPad's front camera appears on the Mac as a webcam called Mimac Camera at 1080p and 30 fps. FaceTime, Zoom, Google Meet and Safari treat it as any other camera. macOS asks you to allow the extension the first time. Two things to know: the camera opens only while a Mac app is using it, and Mimac has to be on screen on the iPad, since iPadOS will not hand the camera to an app in the background."}},
         {"@type": "Question", "name": "Can Mimac start before I log in to the Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if you install the optional Start before login component of Mimac Connect. It needs FileVault turned off, or a Mac that reaches the login window unattended. A FileVault-protected Mac stops at the pre-boot unlock screen, which no remote desktop app can reach."}},
         {"@type": "Question", "name": "Does Mimac work with Intel Macs?", "acceptedAnswer": {"@type": "Answer", "text": "No. Mimac Connect requires a Mac with Apple silicon (M1 or later) because it relies on the low-latency HEVC encoder in those chips."}},
-        {"@type": "Question", "name": "Is there an iPhone or Vision Pro app?", "acceptedAnswer": {"@type": "Answer", "text": "Not at launch. Mimac is built for iPad Pro with a trackpad and keyboard. iPhone and Vision Pro are not supported yet."}},
+        {"@type": "Question", "name": "Does Mimac work with Apple Vision Pro?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, as the keyboard and trackpad. Start Mac Virtual Display on Apple Vision Pro during a Mimac session and your iPad and Magic Keyboard control the Mac you see in the headset. Mimac switches over by itself, and the Mac's screen returns to the iPad when Mac Virtual Display stops. There is no Mimac app for Apple Vision Pro itself, and none is needed for this."}},
+        {"@type": "Question", "name": "Is there an iPhone app?", "acceptedAnswer": {"@type": "Answer", "text": "No. Mimac is built for an iPad with a trackpad and keyboard."}},
+        {"@type": "Question", "name": "How well does Mimac work on a slow connection?", "acceptedAnswer": {"@type": "Answer", "text": "It adapts. Mimac measures the link and lowers bitrate and frame rate to what it can carry. When the screen changes you get a lighter picture at once, and it sharpens as soon as the screen holds still. Sound and the iPad's microphone are compressed away from your own network, and lost data is repaired. 120 fps and uncompressed sound are for your own network."}},
         {"@type": "Question", "name": "Does Mimac support multiple monitors?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Plug a monitor into the iPad over USB-C and Mimac can put a second Mac desktop on it, at that monitor\u2019s own resolution and shape, alongside the one on the iPad. Both are live at once and windows drag between them. You can also switch the iPad between monitors already attached to the Mac. One iPad-connected monitor is supported, in any of four positions."}},
-        {"@type": "Question", "name": "Mimac is free right now. What is the catch?", "acceptedAnswer": {"@type": "Answer", "text": "There is none, and it is not a trial. Mimac is free during its launch window, and every copy downloaded in that window stays unlocked permanently. The App Store tells the app which version you first downloaded, which is how it knows. When the window closes Mimac becomes a one-time 49.99 USD purchase for people arriving after it, and nothing about your copy changes."}},
-        {"@type": "Question", "name": "How do refunds work?", "acceptedAnswer": {"@type": "Answer", "text": "Nothing is being charged during the launch window, so there is nothing to refund. Once Mimac is a paid purchase, purchases are handled by Apple and refunds go through Apple's Report a Problem page."}},
+        {"@type": "Question", "name": "How does the free trial work?", "acceptedAnswer": {"@type": "Answer", "text": "Every feature works for 7 days, starting when you tap Start 7-Day Free Trial. After that, connecting to your Mac needs a one-time $49.99 purchase. Nothing is charged automatically, because the trial is not a subscription."}},
+        {"@type": "Question", "name": "How do refunds work?", "acceptedAnswer": {"@type": "Answer", "text": "Purchases are handled by Apple, and refunds go through Apple's Report a Problem page."}},
         {"@type": "Question", "name": "What does Mimac collect?", "acceptedAnswer": {"@type": "Answer", "text": "Nothing. There are no accounts, no servers and no analytics. Video, audio, clipboard and input travel only between your own devices, end-to-end encrypted."}}
       ]
     }
@@ -112,12 +114,12 @@
   <div class="wrap">
     <p class="eyebrow">Remote desktop for iPad Pro + Magic Keyboard</p>
     <h1>Your Mac, at 120&nbsp;fps, on the iPad&nbsp;Pro.</h1>
-    <p class="lead">Mimac turns an iPad Pro and Magic Keyboard into the best display and input device a Mac mini or Mac Studio can have. Native resolution, no HDMI dummy plug. Real trackpad gestures. Apple Pencil markup. Lossless audio, and its camera as your Mac's webcam. No account, no relay servers, no subscription.</p>
+    <p class="lead">Mimac turns an iPad Pro and Magic Keyboard into the best display and input device a Mac mini or Mac Studio can have. Native resolution, no HDMI dummy plug. Real trackpad gestures. Apple Pencil markup. Its microphone and camera on your Mac. No account, no relay servers, no subscription.</p>
     <div class="cta">
       <a class="btn btn-lg" href="https://apps.apple.com/app/id6807559628">Download on the App Store</a>
       <a class="btn btn-lg btn-ghost" href="/mac/">Get Mimac Connect for Mac</a>
     </div>
-    <p class="fine"><b>Free while we launch</b> &middot; <b>Yours to keep</b> &middot; <b>No subscription</b></p>
+    <p class="fine"><b>Free for 7 days</b> &middot; <b>Then $49.99 once</b> &middot; <b>No subscription</b></p>
     <div class="device">
       <!-- Real clip goes here: assets/video/hero.mov (HEVC) + hero.mp4 (H.264), 10-20 s, scroll + pinch + Option-Tab. See assets/img/README.md -->
       <video class="device-screen" autoplay muted loop playsinline poster="/assets/img/scene-desktop.svg" width="1376" height="1032">
@@ -136,8 +138,8 @@
     <div><b>120 fps</b><span>on your local network</span></div>
     <div><b>1:1</b><span>your iPad's resolution, no dongle</span></div>
     <!-- Latency slot: add "<div><b>N ms</b><span>glass to glass on LAN, measured</span></div>" once MEASURING.md has been run. -->
-    <div><b>48 kHz</b><span>lossless audio, both ways</span></div>
-    <div><b>Free</b><span>during launch, kept for good</span></div>
+    <div><b>Both ways</b><span>sound, plus your mic and camera</span></div>
+    <div><b>$49.99</b><span>once, after 7 days free</span></div>
   </div>
 </section>
 
@@ -295,7 +297,7 @@
     <div class="copy">
       <p class="eyebrow">Sound, voice and camera</p>
       <h2>Your audio, your voice, your camera.</h2>
-      <p class="lead">Mimac streams your Mac's audio as 48 kHz PCM, uncompressed. In the other direction, your iPad's microphone appears on the Mac as an input device called Mimac Microphone, and its front camera appears as a webcam called Mimac Camera.</p>
+      <p class="lead">On your own network your Mac's sound arrives as 48 kHz PCM, uncompressed. In the other direction, your iPad's microphone appears on the Mac as an input device called Mimac Microphone, and its front camera appears as a webcam called Mimac Camera.</p>
       <ul class="feature-list">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg><span><strong>The iPad's camera becomes the Mac's webcam.</strong> FaceTime, Zoom, Meet and Safari pick it up like any other camera, at 1080p and 30 fps. Useful on a Mac mini or Mac Studio, which has no camera at all. It opens only while a Mac app is using it, and Mimac needs to be on screen on the iPad.</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg><span><strong>Dictation apps just work.</strong> Wispr Flow, OpenWhispr and macOS dictation hear you exactly as they do at your desk, because they see a real microphone.</span></li>
@@ -377,12 +379,77 @@
   </div>
 </section>
 
+<!-- ===== Slow connections ===== -->
+<section class="section section-alt" id="slow-connections">
+  <div class="wrap split split-rev">
+    <div class="copy">
+      <p class="eyebrow">Slow connections</p>
+      <h2>Built for slow links, too.</h2>
+      <p class="lead">Away from your own network, Mimac changes how it sends everything. It measures what the link can carry and spends it on what you are looking at.</p>
+      <ul class="feature-list">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/></svg><span><strong>The picture first, then the polish.</strong> When the screen changes, a lighter version arrives at once and sharpens as soon as it holds still, so a new page does not stall the pointer.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg><span><strong>Sound that leaves room for video.</strong> Your Mac's sound and your iPad's microphone are compressed to a fraction of their size away from home, and sent uncompressed on your own network.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0114-5.3M20 12a8 8 0 01-14 5.3M18 3v4h-4M6 21v-4h4"/></svg><span><strong>Lost data is repaired, not shown.</strong> Missing pieces are rebuilt or sent again before you see a broken frame.</span></li>
+      </ul>
+    </div>
+    <div class="media">
+      <svg class="diagram" viewBox="0 0 560 360" role="img" aria-labelledby="dg3">
+        <title id="dg3">Bandwidth used by sound. Your Mac's sound takes about 1.6 megabits per second on your own network and about 0.3 away from it. The iPad's microphone takes about 0.8 and about 0.15.</title>
+        <g font-family="-apple-system, 'SF Pro Text', Inter, system-ui, sans-serif">
+          <text x="30" y="44" fill="#F2F4F8" font-size="16" font-weight="600">Bandwidth sound needs, in Mbps</text>
+          <text x="30" y="92" fill="#A9B1BF" font-size="15">Your Mac's sound</text>
+          <rect x="30" y="104" width="420" height="22" rx="6" fill="#2A2F3A"/><text x="462" y="121" fill="#A9B1BF" font-size="15">1.6</text>
+          <rect x="30" y="134" width="70" height="22" rx="6" fill="#4FD1FF"/><text x="112" y="151" fill="#4FD1FF" font-size="15" font-weight="600">0.3</text>
+          <text x="30" y="204" fill="#A9B1BF" font-size="15">Your iPad's microphone</text>
+          <rect x="30" y="216" width="210" height="22" rx="6" fill="#2A2F3A"/><text x="252" y="233" fill="#A9B1BF" font-size="15">0.8</text>
+          <rect x="30" y="246" width="39" height="22" rx="6" fill="#4FD1FF"/><text x="81" y="263" fill="#4FD1FF" font-size="15" font-weight="600">0.15</text>
+          <rect x="30" y="306" width="14" height="14" rx="4" fill="#2A2F3A"/><text x="52" y="318" fill="#A9B1BF" font-size="14">On your network, uncompressed</text>
+          <rect x="300" y="306" width="14" height="14" rx="4" fill="#4FD1FF"/><text x="322" y="318" fill="#A9B1BF" font-size="14">Away from it</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Apple Vision Pro ===== -->
+<section class="section" id="vision-pro">
+  <div class="wrap split">
+    <div class="copy">
+      <p class="eyebrow">With Apple Vision Pro</p>
+      <h2>Your Mac in the headset. Your iPad at your hands.</h2>
+      <p class="lead">Start Mac Virtual Display on Apple Vision Pro and Mimac turns your iPad and Magic Keyboard into the keyboard and trackpad for it. It switches over by itself.</p>
+      <ul class="feature-list">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg><span><strong>Every key and gesture.</strong> Shortcuts, scrolling and pinch all go to the Mac you see in the headset. Option+Tab switches its apps.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l14 8-6 2-2 6z"/></svg><span><strong>A steady pointer.</strong> Mimac evens out the small delays Wi-Fi adds, so the pointer glides across a very large display.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14l-5-5 5-5M4 9h10a6 6 0 010 12h-3"/></svg><span><strong>Take the headset off and carry on.</strong> When Mac Virtual Display stops, your Mac's screen comes back to the iPad.</span></li>
+      </ul>
+      <p class="small dim" style="margin-top:1.25rem">Mimac runs on the iPad. There is nothing to install on Apple Vision Pro.</p>
+    </div>
+    <div class="media">
+      <svg class="diagram" viewBox="0 0 560 360" role="img" aria-labelledby="dg4">
+        <title id="dg4">The Mac's desktop floats large in Apple Vision Pro while the iPad and its keyboard below send keys and trackpad gestures to it.</title>
+        <g font-family="-apple-system, 'SF Pro Text', Inter, system-ui, sans-serif">
+          <rect x="60" y="24" width="440" height="190" rx="18" fill="#4FD1FF" fill-opacity="0.08" stroke="#4FD1FF"/>
+          <rect x="82" y="52" width="230" height="138" rx="8" fill="#171B25" stroke="#3A3F4A"/>
+          <rect x="328" y="52" width="150" height="82" rx="8" fill="#171B25" stroke="#3A3F4A"/>
+          <rect x="98" y="72" width="120" height="7" rx="3" fill="#3A3F4A"/><rect x="98" y="90" width="170" height="7" rx="3" fill="#2A2F3A"/><rect x="98" y="108" width="140" height="7" rx="3" fill="#2A2F3A"/><rect x="98" y="126" width="90" height="7" rx="3" fill="#2A2F3A"/>
+          <text x="403" y="166" text-anchor="middle" fill="#A9B1BF" font-size="14">Your Mac, in</text><text x="403" y="184" text-anchor="middle" fill="#A9B1BF" font-size="14">Apple Vision Pro</text>
+          <path d="M280 268V222" fill="none" stroke="#4FD1FF" stroke-width="3" stroke-linecap="round"/><path d="M272 231l8-9 8 9" fill="none" stroke="#4FD1FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="190" y="270" width="180" height="48" rx="10" fill="#171B25" stroke="#3A3F4A"/>
+          <g fill="#2A2F3A"><rect x="202" y="279" width="156" height="6" rx="2"/><rect x="202" y="289" width="156" height="6" rx="2"/><rect x="252" y="300" width="56" height="11" rx="3"/></g>
+          <text x="280" y="344" text-anchor="middle" fill="#A9B1BF" font-size="15">iPad Pro and Magic Keyboard</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
 <!-- ===== Comparison ===== -->
 <section class="section section-alt hash-target" id="compare">
   <div class="section-head">
     <p class="eyebrow">How it compares</p>
     <h2>Modern, one-time, iPad-Pro-native. Nobody else sells that.</h2>
-    <p class="lead">The incumbent has not been updated in years. The modern challenger is a subscription. Here is the honest table. Click a row to keep it highlighted.</p>
+    <p class="lead">The incumbent has not been updated in years. The modern challenger is a subscription. Mimac is one purchase. Here is the honest table. Click a row to keep it highlighted.</p>
   </div>
   <div class="wrap">
     <div class="table-wrap">
@@ -403,19 +470,20 @@
           <tr><th scope="row">Frame rate</th><td class="m"><span class="y">120 fps</span> on LAN</td><td>Not stated</td><td>60 fps (Fluid)</td><td>VNC</td><td>Not stated</td><td>Not stated</td></tr>
           <tr><th scope="row">Real macOS pinch and momentum</th><td class="m"><span class="y">Yes</span>, native magnify events</td><td>Zoom and pan</td><td>Basic; pinch is not native magnify</td><td>Basic</td><td>Basic</td><td>Direct touch on a display</td></tr>
           <tr><th scope="row">No on-screen chrome</th><td class="m"><span class="y">Yes</span>, controls in the iPadOS menu bar</td><td>Not verified</td><td>Not verified</td><td>Not verified</td><td>Not verified</td><td>Not verified</td></tr>
-          <tr><th scope="row">Lossless audio</th><td class="m"><span class="y">Yes</span>, 48 kHz PCM</td><td>Audio, codec not stated</td><td>64 kbps compressed</td><td><span class="n">No audio</span></td><td>Audio, codec not stated</td><td><span class="n">n/a</span></td></tr>
+          <tr><th scope="row">Lossless audio</th><td class="m"><span class="y">Yes</span>, 48 kHz PCM on LAN; compressed off it</td><td>Audio, codec not stated</td><td>64 kbps compressed</td><td><span class="n">No audio</span></td><td>Audio, codec not stated</td><td><span class="n">n/a</span></td></tr>
           <tr><th scope="row">Mic passthrough for dictation apps</th><td class="m"><span class="y">Yes</span>, Mimac Microphone</td><td>Built-in speech-to-text</td><td><span class="n">&mdash;</span></td><td><span class="n">&mdash;</span></td><td><span class="n">&mdash;</span></td><td><span class="n">&mdash;</span></td></tr>
           <tr><th scope="row">iPad camera as a Mac webcam</th><td class="m"><span class="y">Yes</span>, Mimac Camera, 1080p30</td><td><span class="n">&mdash;</span></td><td><span class="n">&mdash;</span></td><td><span class="n">&mdash;</span></td><td><span class="n">&mdash;</span></td><td><span class="n">n/a</span></td></tr>
+          <tr><th scope="row">Keyboard and trackpad for a Mac on Vision Pro</th><td class="m"><span class="y">Yes</span>, switches over by itself</td><td>Not verified</td><td>Not verified</td><td>Not verified</td><td>Not verified</td><td>Not verified</td></tr>
           <tr><th scope="row">Screenshot to Mac clipboard</th><td class="m"><span class="y">Yes</span>, drag or double-tap</td><td><span class="n">&mdash;</span></td><td><span class="n">&mdash;</span></td><td><span class="n">&mdash;</span></td><td><span class="n">&mdash;</span></td><td><span class="n">&mdash;</span></td></tr>
           <tr><th scope="row">Apple Pencil markup on the screen</th><td class="m"><span class="y">Yes</span>, ink freezes the frame; one tap copies the annotated shot</td><td>Not verified</td><td>Not verified</td><td>Not verified</td><td>Not verified</td><td>Direct touch on a display</td></tr>
           <tr><th scope="row">Headless Mac, no monitor</th><td class="m"><span class="y">Yes</span>, no dummy plug; can start before login</td><td>Yes</td><td>Own 1080p virtual display</td><td>Needs a display or dummy plug</td><td><span class="n">No</span></td><td>Yes (Headless Mode)</td></tr>
           <tr><th scope="row">Account or vendor relay</th><td class="m"><span class="y">None</span>. Direct on LAN and over the internet</td><td>Vendor relay, 11 regions</td><td>Vendor relay; Gmail-based setup</td><td>Screens Connect relay</td><td>Vendor relay</td><td>Same network</td></tr>
-          <tr><th scope="row">Pricing model</th><td class="m"><span class="y">Free at launch</span>, then $49.99 once</td><td>$14.99/mo or $79.99/yr</td><td>$14.99 once</td><td>$29.99/yr or $179.99 lifetime</td><td>Free on LAN; $23.99/yr remote</td><td>$89.99 hardware, once</td></tr>
+          <tr><th scope="row">Pricing model</th><td class="m"><span class="y">$49.99 once</span>, after 7 days free</td><td>$14.99/mo or $79.99/yr</td><td>$14.99 once</td><td>$29.99/yr or $249.99 lifetime</td><td>Free on LAN; $23.99/yr remote</td><td>$89.99 hardware, once</td></tr>
           <tr><th scope="row">Last iPad app update</th><td class="m">New for 2026</td><td>Aug 19, 2026</td><td>Oct 30, 2023</td><td>Jul 30, 2026</td><td>Jul 21, 2026</td><td>Jun 9, 2026</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="footnote">Prices and facts as of September 1, 2026, from each vendor's App Store listing and website. "Not stated" means the vendor does not publish it; "not verified" means we have not checked it ourselves; "&mdash;" means not offered as far as we can tell. Mimac's 120 fps figure is on a local network. Full comparisons: <a href="/compare/workbench/">Workbench</a>, <a href="/compare/jump-desktop/">Jump Desktop</a>, <a href="/compare/screens/">Screens 5</a>, <a href="/compare/splashtop/">Splashtop</a>, <a href="/compare/luna-display/">Luna Display</a>.</p>
+    <p class="footnote">Prices and facts as of September 1, 2026 (Screens 5 pricing: December 21, 2026), from each vendor's App Store listing and website. "Not stated" means the vendor does not publish it; "not verified" means we have not checked it ourselves; "&mdash;" means not offered as far as we can tell. Mimac's 120 fps figure is on a local network. Full comparisons: <a href="/compare/workbench/">Workbench</a>, <a href="/compare/jump-desktop/">Jump Desktop</a>, <a href="/compare/screens/">Screens 5</a>, <a href="/compare/splashtop/">Splashtop</a>, <a href="/compare/luna-display/">Luna Display</a>.</p>
   </div>
 </section>
 
@@ -423,16 +491,16 @@
 <section class="section hash-target" id="pricing">
   <div class="section-head">
     <p class="eyebrow">Pricing</p>
-    <h2>Free while we launch.</h2>
-    <p class="lead">Download Mimac during the launch window and it stays unlocked for good, at no cost. After the window it becomes a one-time purchase, and your copy is unaffected.</p>
+    <h2>Free for 7 days. Then $49.99, once.</h2>
+    <p class="lead">Try every feature on your own Mac and your own network. If Mimac earns its place, one purchase keeps it.</p>
   </div>
   <div class="wrap">
     <div class="price-card">
-      <p class="price">Free</p>
-      <p class="price-sub">For the launch window. Nothing to buy, nothing to enter, no account.</p>
-      <span class="launch">Afterwards: $49.99 once, for people who arrive later</span>
+      <p class="price">$49.99</p>
+      <p class="price-sub">Once. No subscription and no account.</p>
+      <span class="launch">Free for the first 7 days, with every feature</span>
       <ul class="price-list">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Download now and it is yours.</strong> Not a trial. The App Store records which version you first downloaded, and Mimac unlocks itself for good on that basis.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Nothing is charged automatically.</strong> When the 7 days end, you decide. Connecting to your Mac then needs the purchase.</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Family Sharing.</strong> One purchase covers everyone in your family group.</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Mimac Connect for Mac is free.</strong> Install it on as many Macs as you like.</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Refunds through Apple.</strong> Purchases and receipts are handled by the App Store.</span></li>
@@ -480,20 +548,28 @@
         <div><p>No. Mimac Connect requires a Mac with Apple silicon (M1 or later) because it relies on the low-latency HEVC encoder in those chips.</p></div>
       </details>
       <details>
-        <summary>Is there an iPhone or Vision Pro app?</summary>
-        <div><p>Not at launch. Mimac is built for iPad Pro with a trackpad and keyboard. iPhone and Vision Pro are not supported yet.</p></div>
+        <summary>Does Mimac work with Apple Vision Pro?</summary>
+        <div><p>Yes, as the keyboard and trackpad. Start Mac Virtual Display on Apple Vision Pro during a Mimac session and your iPad and Magic Keyboard control the Mac you see in the headset. Mimac switches over by itself, and the Mac's screen returns to the iPad when Mac Virtual Display stops. There is no Mimac app for Apple Vision Pro itself, and none is needed for this.</p></div>
+      </details>
+      <details>
+        <summary>Is there an iPhone app?</summary>
+        <div><p>No. Mimac is built for an iPad with a trackpad and keyboard.</p></div>
+      </details>
+      <details>
+        <summary>How well does Mimac work on a slow connection?</summary>
+        <div><p>It adapts. Mimac measures the link and lowers bitrate and frame rate to what it can carry. When the screen changes you get a lighter picture at once, and it sharpens as soon as the screen holds still. Sound and the iPad's microphone are compressed away from your own network, and lost data is repaired. 120 fps and uncompressed sound are for your own network.</p></div>
       </details>
       <details>
         <summary>Does Mimac support multiple monitors?</summary>
         <div><p>Yes. Plug a monitor into the iPad over USB-C and Mimac can put a second Mac desktop on it, at that monitor's own resolution and shape, next to the one on the iPad. Both are live at the same time and windows drag between them. You can also switch the iPad between monitors already attached to the Mac. One iPad-connected monitor, in any of the four positions.</p></div>
       </details>
       <details>
-        <summary>Mimac is free right now. What is the catch?</summary>
-        <div><p>There is none, and it is not a trial. Mimac is free during its launch window, and every copy downloaded in that window stays unlocked permanently. The App Store tells the app which version you first downloaded, which is how it knows to keep yours unlocked. When the window closes Mimac becomes a one-time $49.99 purchase for people arriving after it. Nothing about your copy changes.</p></div>
+        <summary>How does the free trial work?</summary>
+        <div><p>Every feature works for 7 days, starting when you tap Start 7-Day Free Trial. After that, connecting to your Mac needs a one-time $49.99 purchase. Nothing is charged automatically, because the trial is not a subscription.</p></div>
       </details>
       <details>
         <summary>How do refunds work?</summary>
-        <div><p>Nothing is charged during the launch window, so there is nothing to refund. Once Mimac is a paid app, purchases are handled by Apple and refunds go through Apple's <a href="https://reportaproblem.apple.com/" rel="noopener">Report a Problem</a> page.</p></div>
+        <div><p>Purchases are handled by Apple, and refunds go through Apple's <a href="https://reportaproblem.apple.com/" rel="noopener">Report a Problem</a> page.</p></div>
       </details>
       <details>
         <summary>What does Mimac collect?</summary>

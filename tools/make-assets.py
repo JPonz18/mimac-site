@@ -164,7 +164,7 @@ def og(name, title, subtitle):
 OG_PAGES = [
     ("home", "Your Mac, at 120 fps, on the iPad Pro.", "Remote desktop rebuilt for iPad Pro + Magic Keyboard. One purchase, forever."),
     ("mac", "Mimac Connect for Mac", "The free menu-bar host app. Apple silicon, macOS 15 or later."),
-    ("pricing", "Free to try. $49.99 once.", "No subscription, no account. Every future update included."),
+    ("pricing", "$49.99 once. Free for 7 days.", "Every feature in the trial. No subscription, no account."),
     ("compare-jump-desktop", "Mimac vs Jump Desktop", "An honest side-by-side for iPad Pro users with a Mac."),
     ("compare-workbench", "Mimac vs Astropad Workbench", "An honest side-by-side for headless Mac minis."),
     ("compare-screens", "Mimac vs Screens 5", "An honest side-by-side for iPad-to-Mac remote access."),
