@@ -2,6 +2,19 @@
 <rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
 <item>
+    <title>Mimac Connect 1.1.3</title>
+    <pubDate>Tue, 22 Dec 2026 08:03:08 +0000</pubDate>
+    <sparkle:version>106</sparkle:version>
+    <sparkle:shortVersionString>1.1.3</sparkle:shortVersionString>
+    <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+    <link>https://mimac.ai/</link>
+    <enclosure url="https://github.com/JPonz18/mimac-releases/releases/download/v1.1.3/Mimac-Connect-1.1.3.zip"
+               length="3296669"
+               type="application/octet-stream"
+               sparkle:edSignature="ipljdL2UeBku92jw6V0G7fol7QQu3zGYR6rjZGv7w2MfQxCCDfQYNFFyKQYKEWb49BA41l+atsSccwA2HO9ICQ=="/>
+</item>
+
+<item>
     <title>Mimac Connect 1.1.2</title>
     <pubDate>Sat, 19 Dec 2026 23:07:12 +0000</pubDate>
     <sparkle:version>104</sparkle:version>
