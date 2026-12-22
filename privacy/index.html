@@ -92,9 +92,9 @@
     <h2>What is stored on your devices</h2>
     <ul>
       <li><strong>On the iPad:</strong> the names and addresses of Macs you have added, the pairing keys for each, and your settings, including the tuning panel. Pairing keys are stored in the iOS Keychain.</li>
-      <li><strong>On the Mac:</strong> the list of paired iPads and their keys, stored in the macOS Keychain, and the app's settings.</li>
+      <li><strong>On the Mac:</strong> the list of paired iPads and their keys, stored in a file in your Library folder that only your user account can read, and the app's settings.</li>
     </ul>
-    <p>Deleting the apps removes this data, apart from Keychain items that macOS may retain until you remove them. Nothing is backed up to us, because there is no us to back up to. Your device backups (iCloud, Time Machine) may include the apps' settings under Apple's policies.</p>
+    <p>Deleting the iPad app removes its settings, though iPadOS may keep its Keychain items. Deleting the Mac app leaves its settings and its file of paired iPads on the Mac. To remove the file, delete the folder <code>~/Library/Application Support/Mimac</code>. Nothing is backed up to us, because there is no us to back up to. Your own backups (iCloud, Time Machine) may include the apps' settings and, on the Mac, that file.</p>
 
     <h2>Third parties</h2>
     <p>Mimac depends on a few companies whose privacy policies apply to what they handle:</p>

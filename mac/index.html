@@ -128,14 +128,14 @@
         <li><strong>Grant Screen Recording.</strong><p>Mimac Connect starts as a menu-bar item and asks for Screen Recording, which macOS requires for any app that captures the display. Approve it in System Settings &rarr; Privacy &amp; Security &rarr; Screen &amp; System Audio Recording.</p></li>
         <li><strong>Grant Accessibility.</strong><p>Accessibility lets Mimac Connect move the pointer and type on your behalf. Approve it in System Settings &rarr; Privacy &amp; Security &rarr; Accessibility. Without it you will see your Mac but not be able to control it.</p></li>
         <li><strong>Note the pairing code.</strong><p>Click the Mimac icon in the menu bar. It shows a six-digit pairing code that is valid until you pair.</p></li>
-        <li><strong>Pair from the iPad.</strong><p>Open Mimac on the iPad. Macs on the same network appear automatically; pick yours, or enter its address. Type the code once. From then on both devices hold a key in their Keychain and the code is never needed again. You can forget a paired iPad from the menu-bar item at any time.</p></li>
+        <li><strong>Pair from the iPad.</strong><p>Open Mimac on the iPad. Macs on the same network appear automatically; pick yours, or enter its address. Type the code once. From then on both devices hold a key and the code is never needed again. You can forget a paired iPad from the menu-bar item at any time.</p></li>
       </ol>
 
       <h2 id="components" class="hash-target">The two optional components, in plain English</h2>
       <h3>Start before login</h3>
-      <p>Normally a Mac that has just restarted sits at the login window with no user logged in, and no ordinary app runs there. This component installs a small system agent that owns Mimac's virtual display from the moment the login window appears, so you can restart your Mac remotely and log in from the iPad.</p>
-      <p><strong>It needs FileVault off, or a Mac that reaches the login window unattended.</strong> With FileVault on, a restarted Mac stops at the pre-boot unlock screen before macOS is running, and nothing can reach it until someone types the password locally. If your Mac lives somewhere you trust, turn FileVault off in System Settings &rarr; Privacy &amp; Security. If not, skip this component and only restart while you are nearby.</p>
-      <p>Install this if: your Mac is headless, or you want to survive reboots and macOS updates from afar.</p>
+      <p>This component installs a small system agent that gives a Mac with no monitor a display while it waits at the login window. Mimac itself starts once the Mac is logged in, so you cannot log in from the iPad with it.</p>
+      <p><strong>To get back in after a restart, turn on automatic login</strong> in System Settings &rarr; Users &amp; Groups. The Mac logs itself in, Mimac Connect starts with it, and you reconnect from the iPad. You do not need this component for that. Automatic login needs FileVault turned off, and it lets anyone at the Mac into that account, so use it where you trust the place your Mac lives. If you do not, keep FileVault on and only restart while you are nearby.</p>
+      <p>Install this if: your Mac has no monitor and you want it to have a display at the login window.</p>
       <h3>Mimac Microphone</h3>
       <p>This installs an audio driver that adds an input device called <strong>Mimac Microphone</strong> to your Mac. While you are connected, it carries your iPad's microphone. Any Mac app that listens to a microphone, including Wispr Flow, OpenWhispr and macOS's own dictation, works as if you were sitting at the Mac.</p>
       <p>Installing or removing it restarts the Mac's audio system for about two seconds. Install this if: you dictate. Skip it if: you never talk to your Mac.</p>
@@ -151,7 +151,7 @@
       <h2 id="uninstall" class="hash-target">Uninstall</h2>
       <ol class="steps">
         <li><strong>Quit Mimac Connect.</strong><p>Click the Mimac icon in the menu bar and choose Quit. This also removes it from your login items.</p></li>
-        <li><strong>Delete the app.</strong><p>Drag <code>/Applications/Mimac Connect.app</code> to the Trash. Pairing keys live in the app's Keychain entries and go with it; the iPad keeps its copy until you forget the Mac there.</p></li>
+        <li><strong>Delete the app.</strong><p>Drag <code>/Applications/Mimac Connect.app</code> to the Trash. The Mac's pairing keys stay behind in a file: to remove them, delete the folder <code>~/Library/Application Support/Mimac</code> too. The iPad keeps its copy until you forget the Mac there.</p></li>
         <li><strong>Remove the optional components, if you installed them.</strong><p>These live outside the app bundle and need an administrator password. In Terminal:</p>
 <pre><code>sudo launchctl bootout system /Library/LaunchAgents/ai.mimac.displayd.plist
 sudo rm /Library/LaunchAgents/ai.mimac.displayd.plist

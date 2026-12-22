@@ -173,7 +173,7 @@ OG_PAGES = [
     ("guide-headless-mac-mini-ipad-pro", "Headless Mac mini with an iPad Pro", "Step-by-step setup, no monitor required."),
     ("guide-remote-mac-with-tailscale", "Reach your Mac from anywhere with Tailscale", "Off-LAN setup for Mimac, step by step."),
     ("guide-magic-keyboard-shortcuts", "Magic Keyboard shortcuts in Mimac", "Which chords go to the Mac and which stay on the iPad."),
-    ("guide-mac-mini-for-ai-agents", "A Mac mini for AI agents, driven from an iPad", "Screenshots to clipboard, dictation, start before login."),
+    ("guide-mac-mini-for-ai-agents", "A Mac mini for AI agents, driven from an iPad", "Screenshots to clipboard, dictation, unattended restarts."),
     ("support", "Mimac Support", "Requirements, FAQ, known limitations, and how to reach us."),
     ("privacy", "Mimac Privacy Policy", "No accounts, no servers, no analytics."),
     ("press", "Mimac Press Kit", "Logo, icon, descriptions and the build story."),

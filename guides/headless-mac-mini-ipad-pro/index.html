@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Headless Mac mini with an iPad Pro: setup guide</title>
-<meta name="description" content="Run a Mac mini with no monitor, using an iPad Pro as its display, keyboard and trackpad. Step-by-step setup with Mimac, including start before login.">
+<meta name="description" content="Run a Mac mini with no monitor, using an iPad Pro as its display, keyboard and trackpad. Step-by-step setup with Mimac, including unattended restarts.">
 <link rel="canonical" href="https://mimac.ai/guides/headless-mac-mini-ipad-pro/">
 <meta name="theme-color" content="#FBFBFD" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0B0D12" media="(prefers-color-scheme: dark)">
@@ -15,14 +15,14 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Mimac">
 <meta property="og:title" content="Headless Mac mini with an iPad Pro: setup guide">
-<meta property="og:description" content="Run a Mac mini with no monitor, using an iPad Pro as its display, keyboard and trackpad. Step-by-step setup with Mimac, including start before login and FileVault.">
+<meta property="og:description" content="Run a Mac mini with no monitor, using an iPad Pro as its display, keyboard and trackpad. Step-by-step setup with Mimac, including unattended restarts and FileVault.">
 <meta property="og:url" content="https://mimac.ai/guides/headless-mac-mini-ipad-pro/">
 <meta property="og:image" content="https://mimac.ai/assets/og/guide-headless-mac-mini-ipad-pro.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Headless Mac mini with an iPad Pro: setup guide">
-<meta name="twitter:description" content="Run a Mac mini with no monitor, using an iPad Pro as its display, keyboard and trackpad. Step-by-step setup with Mimac, including start before login and FileVault.">
+<meta name="twitter:description" content="Run a Mac mini with no monitor, using an iPad Pro as its display, keyboard and trackpad. Step-by-step setup with Mimac, including unattended restarts and FileVault.">
 <meta name="twitter:image" content="https://mimac.ai/assets/og/guide-headless-mac-mini-ipad-pro.png">
 <link rel="stylesheet" href="/assets/site.css?v=141a55f">
 <noscript><style>.nav-toggle{display:none!important}.menu{display:flex!important;position:static!important;flex-direction:row!important;flex-wrap:wrap;gap:.6rem 1.2rem!important;padding:0 0 .9rem!important;border:0!important;width:100%}.menu a{padding:0!important;border:0!important;font-size:.95rem!important}.nav-inner{flex-wrap:wrap}</style></noscript>
@@ -47,9 +47,9 @@
       "supply": [{"@type": "HowToSupply", "name": "Mimac Connect for Mac (free)"}, {"@type": "HowToSupply", "name": "Mimac for iPad"}],
       "step": [
         {"@type": "HowToStep", "name": "Do the first setup with a display, once", "text": "Complete macOS Setup Assistant and create your account with a monitor attached, or via macOS Screen Sharing from another Mac.", "url": "https://mimac.ai/guides/headless-mac-mini-ipad-pro/#step1"},
-        {"@type": "HowToStep", "name": "Install Mimac Connect", "text": "Download Mimac Connect from mimac.ai/mac, run the installer, and tick Start before login.", "url": "https://mimac.ai/guides/headless-mac-mini-ipad-pro/#step2"},
+        {"@type": "HowToStep", "name": "Install Mimac Connect", "text": "Download Mimac Connect from mimac.ai/mac, and run the installer.", "url": "https://mimac.ai/guides/headless-mac-mini-ipad-pro/#step2"},
         {"@type": "HowToStep", "name": "Grant Screen Recording and Accessibility", "text": "Approve both permissions in System Settings, Privacy & Security.", "url": "https://mimac.ai/guides/headless-mac-mini-ipad-pro/#step3"},
-        {"@type": "HowToStep", "name": "Decide about FileVault", "text": "Turn FileVault off if you want the Mac reachable after an unattended restart; keep it on if the Mac is somewhere you do not control.", "url": "https://mimac.ai/guides/headless-mac-mini-ipad-pro/#step4"},
+        {"@type": "HowToStep", "name": "Decide about FileVault and automatic login", "text": "Turn FileVault off and automatic login on if you want the Mac reachable after an unattended restart; keep FileVault on if the Mac is somewhere you do not control.", "url": "https://mimac.ai/guides/headless-mac-mini-ipad-pro/#step4"},
         {"@type": "HowToStep", "name": "Keep the Mac awake and reachable", "text": "In System Settings, Energy, prevent automatic sleeping, wake for network access, and start up after a power failure.", "url": "https://mimac.ai/guides/headless-mac-mini-ipad-pro/#step5"},
         {"@type": "HowToStep", "name": "Pair from the iPad", "text": "Open Mimac on the iPad, choose the Mac, and enter the six-digit code from the Mimac Connect menu-bar item.", "url": "https://mimac.ai/guides/headless-mac-mini-ipad-pro/#step6"},
         {"@type": "HowToStep", "name": "Unplug the monitor", "text": "Remove the monitor and any HDMI dummy plug. Mimac creates a display at the iPad's exact resolution.", "url": "https://mimac.ai/guides/headless-mac-mini-ipad-pro/#step7"},
@@ -91,7 +91,7 @@
   <div class="wrap layout-aside">
     <div class="prose">
       <div class="device" style="max-width:640px;margin:0 0 2rem">
-        <img class="device-screen" src="/assets/img/scene-login.svg" alt="A macOS login window shown on an iPad Pro through Mimac, before anyone has logged in to the Mac" width="1376" height="1032">
+        <img class="device-screen" src="/assets/img/scene-desktop.svg" alt="A Mac's desktop filling the screen of an iPad Pro through Mimac" width="1376" height="1032">
         <img class="device-frame" src="/assets/img/ipad-frame.svg" alt="" width="1600" height="1344">
       </div>
       <h2>What you need</h2>
@@ -105,18 +105,18 @@
       <h2>Steps</h2>
       <ol class="steps">
         <li id="step1"><strong>Do the first setup with a display, once.</strong><p>macOS needs a person to click through Setup Assistant, create the user account and approve two permissions for Mimac Connect. Plug in any monitor for this, or, if the Mac is already set up, turn on Screen Sharing in System Settings &rarr; General &rarr; Sharing and do the rest from another Mac. Leaving Screen Sharing on is a good idea anyway: it is your fallback if a future macOS update ever resets a permission.</p></li>
-        <li id="step2"><strong>Install Mimac Connect.</strong><p>Download it from <a href="/mac/">mimac.ai/mac</a> and run the installer. Tick <strong>Start before login</strong>: it installs a small system agent that owns Mimac's display from the moment the login window appears, so a restarted Mac is reachable before anyone has logged in. Leave <strong>Mimac Microphone</strong> ticked if you use dictation. Both ask for your administrator password.</p></li>
+        <li id="step2"><strong>Install Mimac Connect.</strong><p>Download it from <a href="/mac/">mimac.ai/mac</a> and run the installer. Tick <strong>Mimac Microphone</strong> if you use dictation. <strong>Start before login</strong> is optional: it gives the Mac a display while it waits at the login window, but Mimac itself starts only once the Mac is logged in. Both ask for your administrator password.</p></li>
         <li id="step3"><strong>Grant Screen Recording and Accessibility.</strong><p>Mimac Connect appears in the menu bar and asks for both. Screen Recording lets it capture the display; Accessibility lets it move the pointer and type. Approve them in System Settings &rarr; Privacy &amp; Security. Without Accessibility you will see the Mac but not be able to control it.</p></li>
-        <li id="step4"><strong>Decide about FileVault.</strong><p>With FileVault on, a restarted Mac stops at a pre-boot unlock screen before macOS is running. Nothing can reach it there, not Mimac, not Screen Sharing, not anything, until someone types the password locally. If the Mac lives in your home or a locked office, turn FileVault off in System Settings &rarr; Privacy &amp; Security and enjoy unattended restarts. If it lives somewhere you do not control, keep FileVault on and only restart when you can be there. There is no third option, and anyone who tells you otherwise is selling something.</p></li>
+        <li id="step4"><strong>Decide about FileVault and automatic login.</strong><p>Mimac Connect starts once the Mac is logged in. If the Mac lives in your home or a locked office, turn FileVault off in System Settings &rarr; Privacy &amp; Security, then turn on automatic login in System Settings &rarr; Users &amp; Groups. After a restart the Mac logs itself in and Mimac Connect starts with it. The price is that anyone who gets to the Mac gets into that account. If it lives somewhere you do not control, keep FileVault on and only restart when you can be there: a restarted Mac then stops at an unlock screen before macOS is running, where no remote desktop app can reach it.</p></li>
         <li id="step5"><strong>Keep the Mac awake and reachable.</strong><p>In System Settings &rarr; Energy: turn on <em>Prevent automatic sleeping when the display is off</em>, <em>Wake for network access</em>, and <em>Start up automatically after a power failure</em>. A headless Mac that falls asleep is a Mac you drive across town to press a key on.</p></li>
-        <li id="step6"><strong>Pair from the iPad.</strong><p>Open Mimac on the iPad. Macs running Mimac Connect on the same network appear by name; tap yours. Click the Mimac icon in the Mac's menu bar to read the six-digit pairing code and type it on the iPad. That is the last time you will type it: both devices keep a key in their Keychain from now on, and every session is end-to-end encrypted with keys derived from it.</p></li>
+        <li id="step6"><strong>Pair from the iPad.</strong><p>Open Mimac on the iPad. Macs running Mimac Connect on the same network appear by name; tap yours. Click the Mimac icon in the Mac's menu bar to read the six-digit pairing code and type it on the iPad. That is the last time you will type it: both devices keep a key from now on, and every session is end-to-end encrypted with keys derived from it.</p></li>
         <li id="step7"><strong>Unplug the monitor.</strong><p>Mimac creates a virtual display at your iPad's exact resolution, 2752&times;2064 on the 13-inch iPad Pro or 2420&times;1668 on the 11-inch, so the Mac has a display whenever Mimac Connect is running. You do not need an HDMI dummy plug. If you have one from a previous setup, remove it: it gives the Mac a second, differently sized display that only gets in the way.</p></li>
         <li id="step8"><strong>Optional: add Tailscale for use away from home.</strong><p>On your own network you are done. To reach the Mac from anywhere, install Tailscale on both devices and connect by the Mac's Tailscale name. The <a href="/guides/remote-mac-with-tailscale/">Tailscale guide</a> walks through it, including the key-expiry setting that matters for a Mac nobody sits at.</p></li>
       </ol>
 
       <h2>Living with it</h2>
       <p>Open Mimac, tap the Mac, and the desktop is there in a second or two. The first connection after installing can take longer while macOS prepares screen capture; every one after that is quick. <kbd>Option</kbd>+<kbd>Tab</kbd> opens the Mac's app switcher; <kbd>Command</kbd>+<kbd>Tab</kbd> stays the iPad's. Two-finger scrolling coasts like a MacBook trackpad, pinch zooms, and every Mac keyboard shortcut goes to the Mac. Audio comes through losslessly, and if you installed Mimac Microphone, your voice goes the other way.</p>
-      <p>To restart the Mac, use the Apple menu as you normally would. With Start before login installed, wait half a minute, reconnect, and log in at the login window from the iPad. After a macOS update, check that Screen Recording and Accessibility are still granted; macOS occasionally resets them, and this is what the Screen Sharing fallback from step one is for.</p>
+      <p>To restart the Mac, use the Apple menu as you normally would. With automatic login on, wait a minute or two and reconnect. After a macOS update, check that Screen Recording and Accessibility are still granted; macOS occasionally resets them, and this is what the Screen Sharing fallback from step one is for.</p>
       <p>If pinch stops working after a macOS update, open Mimac's tuning panel and switch <em>Pinch delivery</em> to <em>Control+scroll</em>. Mimac Connect updates itself, and a fix for a changed macOS interface arrives that way.</p>
 
       <h2>How Mimac compares for this setup</h2>
