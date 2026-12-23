@@ -162,14 +162,14 @@ def og(name, title, subtitle):
 
 
 OG_PAGES = [
-    ("home", "Your Mac, at 120 fps, on the iPad Pro.", "Remote desktop rebuilt for iPad Pro + Magic Keyboard. One purchase, forever."),
+    ("home", "Your Mac, on iPad Pro and iPhone.", "120 fps on iPad Pro. By touch on iPhone. One purchase, forever."),
     ("mac", "Mimac Connect for Mac", "The free menu-bar host app. Apple silicon, macOS 15 or later."),
     ("pricing", "$49.99 once. Free for 7 days.", "Every feature in the trial. No subscription, no account."),
-    ("compare-jump-desktop", "Mimac vs Jump Desktop", "An honest side-by-side for iPad Pro users with a Mac."),
+    ("compare-jump-desktop", "Mimac vs Jump Desktop", "An honest side-by-side for reaching a Mac from iPad and iPhone."),
     ("compare-workbench", "Mimac vs Astropad Workbench", "An honest side-by-side for headless Mac minis."),
-    ("compare-screens", "Mimac vs Screens 5", "An honest side-by-side for iPad-to-Mac remote access."),
+    ("compare-screens", "Mimac vs Screens 5", "An honest side-by-side for reaching a Mac from iPad and iPhone."),
     ("compare-luna-display", "Mimac vs Luna Display", "Remote desktop or second display? The honest answer."),
-    ("compare-splashtop", "Mimac vs Splashtop Personal", "An honest side-by-side for iPad-to-Mac remote access."),
+    ("compare-splashtop", "Mimac vs Splashtop Personal", "An honest side-by-side for reaching a Mac from iPad and iPhone."),
     ("guide-headless-mac-mini-ipad-pro", "Headless Mac mini with an iPad Pro", "Step-by-step setup, no monitor required."),
     ("guide-remote-mac-with-tailscale", "Reach your Mac from anywhere with Tailscale", "Off-LAN setup for Mimac, step by step."),
     ("guide-magic-keyboard-shortcuts", "Magic Keyboard shortcuts in Mimac", "Which chords go to the Mac and which stay on the iPad."),

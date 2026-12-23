@@ -15,16 +15,16 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Mimac">
 <meta property="og:title" content="Reach your Mac from anywhere with Tailscale and Mimac">
-<meta property="og:description" content="Use Mimac outside your home network: install Tailscale on your Mac and iPad, join the same tailnet, and connect by name. Step by step, with what to expect on the road.">
+<meta property="og:description" content="Use Mimac outside your home network: install Tailscale on your Mac and your iPad or iPhone, join the same tailnet, and connect by name. Step by step, with what to expect on the road.">
 <meta property="og:url" content="https://mimac.ai/guides/remote-mac-with-tailscale/">
 <meta property="og:image" content="https://mimac.ai/assets/og/guide-remote-mac-with-tailscale.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Reach your Mac from anywhere with Tailscale and Mimac">
-<meta name="twitter:description" content="Use Mimac outside your home network: install Tailscale on your Mac and iPad, join the same tailnet, and connect by name. Step by step, with what to expect on the road.">
+<meta name="twitter:description" content="Use Mimac outside your home network: install Tailscale on your Mac and your iPad or iPhone, join the same tailnet, and connect by name. Step by step, with what to expect on the road.">
 <meta name="twitter:image" content="https://mimac.ai/assets/og/guide-remote-mac-with-tailscale.png">
-<link rel="stylesheet" href="/assets/site.css?v=141a55f">
+<link rel="stylesheet" href="/assets/site.css?v=4fb514c">
 <noscript><style>.nav-toggle{display:none!important}.menu{display:flex!important;position:static!important;flex-direction:row!important;flex-wrap:wrap;gap:.6rem 1.2rem!important;padding:0 0 .9rem!important;border:0!important;width:100%}.menu a{padding:0!important;border:0!important;font-size:.95rem!important}.nav-inner{flex-wrap:wrap}</style></noscript>
 <script type="application/ld+json">
 {
@@ -41,12 +41,12 @@
     {
       "@type": "HowTo",
       "name": "Reach your Mac from anywhere with Mimac and Tailscale",
-      "description": "Use Mimac outside your home network by putting the Mac and the iPad on the same Tailscale tailnet.",
+      "description": "Use Mimac outside your home network by putting the Mac and your iPad or iPhone on the same Tailscale tailnet.",
       "totalTime": "PT15M",
-      "supply": [{"@type": "HowToSupply", "name": "Tailscale (free personal plan)"}, {"@type": "HowToSupply", "name": "Mimac Connect for Mac and Mimac for iPad, already paired"}],
+      "supply": [{"@type": "HowToSupply", "name": "Tailscale (free personal plan)"}, {"@type": "HowToSupply", "name": "Mimac Connect for Mac and Mimac for iPad and iPhone, already paired"}],
       "step": [
         {"@type": "HowToStep", "name": "Install Tailscale on the Mac", "text": "Download Tailscale from tailscale.com or the Mac App Store, sign in, and leave it running.", "url": "https://mimac.ai/guides/remote-mac-with-tailscale/#step1"},
-        {"@type": "HowToStep", "name": "Install Tailscale on the iPad", "text": "Install Tailscale from the App Store, sign in with the same account, and allow the VPN configuration.", "url": "https://mimac.ai/guides/remote-mac-with-tailscale/#step2"},
+        {"@type": "HowToStep", "name": "Install Tailscale on the iPad or iPhone", "text": "Install Tailscale from the App Store, sign in with the same account, and allow the VPN configuration.", "url": "https://mimac.ai/guides/remote-mac-with-tailscale/#step2"},
         {"@type": "HowToStep", "name": "Find the Mac's Tailscale name", "text": "Read the machine name or 100.x.y.z address from the Tailscale menu-bar item on the Mac.", "url": "https://mimac.ai/guides/remote-mac-with-tailscale/#step3"},
         {"@type": "HowToStep", "name": "Connect from Mimac", "text": "Add the Mac in Mimac by its Tailscale name or address and connect.", "url": "https://mimac.ai/guides/remote-mac-with-tailscale/#step4"},
         {"@type": "HowToStep", "name": "Keep the Mac on the tailnet", "text": "Disable key expiry for the Mac in the Tailscale admin console and keep the Mac from sleeping.", "url": "https://mimac.ai/guides/remote-mac-with-tailscale/#step5"},
@@ -94,9 +94,9 @@
       <h2>Steps</h2>
       <ol class="steps">
         <li id="step1"><strong>Install Tailscale on the Mac.</strong><p>Download it from <a href="https://tailscale.com/download" rel="noopener">tailscale.com</a> or the Mac App Store, open it, and sign in with the identity provider of your choice. Tailscale runs in the menu bar and starts at login. Make sure <em>Start at login</em> is on in its settings; a headless Mac needs it running before anyone has touched it.</p></li>
-        <li id="step2"><strong>Install Tailscale on the iPad.</strong><p>Install Tailscale from the App Store and sign in with the same account. iPadOS asks to add a VPN configuration; allow it. Once the toggle is on, the iPad can reach every device on your tailnet whether it is on cellular, hotel Wi-Fi or your own network.</p></li>
-        <li id="step3"><strong>Find the Mac's Tailscale name.</strong><p>Click the Tailscale icon in the Mac's menu bar. The Mac is listed by its machine name, for example <code>mac-mini</code>, next to an address that starts with <code>100.</code>. With MagicDNS on, which it is by default for new tailnets, the name alone resolves from the iPad. Either works in Mimac.</p></li>
-        <li id="step4"><strong>Connect from Mimac.</strong><p>Open Mimac on the iPad, add a host, and type the Tailscale name or address. If you paired on your home network already, the connection completes without a code. If this is the first time these two devices meet, the Mac shows a six-digit pairing code in its menu-bar item, so pair once while you can see the Mac's screen.</p></li>
+        <li id="step2"><strong>Install Tailscale on the iPad or iPhone.</strong><p>Install Tailscale from the App Store and sign in with the same account. It asks to add a VPN configuration; allow it. Once the toggle is on, you can reach every device on your tailnet from cellular, hotel Wi-Fi or your own network.</p></li>
+        <li id="step3"><strong>Find the Mac's Tailscale name.</strong><p>Click the Tailscale icon in the Mac's menu bar. The Mac is listed by its machine name, for example <code>mac-mini</code>, next to an address that starts with <code>100.</code>. With MagicDNS on, which it is by default for new tailnets, the name alone is enough. Either works in Mimac.</p></li>
+        <li id="step4"><strong>Connect from Mimac.</strong><p>Open Mimac on the iPad or iPhone, choose Add by address, and type the Tailscale name or address. If you paired on your home network already, the connection completes without a code. If this is the first time these two devices meet, click the Mimac icon in the Mac's menu bar and choose <strong>Pair a New iPhone or iPad&hellip;</strong> for the six-digit code, so pair once while you can see the Mac's screen.</p></li>
         <li id="step5"><strong>Keep the Mac on the tailnet.</strong><p>Tailscale asks devices to re-authenticate periodically. On a Mac with a person in front of it that is a click; on a headless Mac it is a dead connection. In the Tailscale admin console, open the Mac's machine entry and choose <em>Disable key expiry</em>. Then make sure the Mac does not sleep: System Settings &rarr; Energy, <em>Prevent automatic sleeping when the display is off</em> and <em>Wake for network access</em>.</p></li>
         <li id="step6"><strong>Tune for the road.</strong><p>Mimac's defaults are chosen for a local network. On a slower link, open the tuning panel and lower the bitrate cap; Mimac also adapts on its own and recovers lost packets rather than stalling. Sessions over Tailscale start, resume and reconnect exactly as they do at home.</p></li>
       </ol>
@@ -123,7 +123,7 @@
             <tr><th scope="row">Display on a headless Mac</th><td class="m"><span class="y">iPad's exact resolution</span></td><td>Not stated</td><td>1080p virtual display</td><td>Needs a display or dummy plug</td></tr>
             <tr><th scope="row">Frame rate</th><td class="m"><span class="y">120 fps</span> on LAN</td><td>Not stated</td><td>60 fps</td><td>VNC-class</td></tr>
             <tr><th scope="row">Trackpad gestures</th><td class="m"><span class="y">Native pinch and momentum</span></td><td>Zoom and pan</td><td>Basic</td><td>Basic</td></tr>
-            <tr><th scope="row">iPad mic on the Mac</th><td class="m"><span class="y">Yes</span></td><td>Built-in speech-to-text</td><td><span class="n">No</span></td><td><span class="n">No</span></td></tr>
+            <tr><th scope="row">Your mic on the Mac</th><td class="m"><span class="y">Yes</span></td><td>Built-in speech-to-text</td><td><span class="n">No</span></td><td><span class="n">No</span></td></tr>
             <tr><th scope="row">Screenshot to Mac clipboard</th><td class="m"><span class="y">Yes</span></td><td><span class="n">&mdash;</span></td><td><span class="n">&mdash;</span></td><td><span class="n">&mdash;</span></td></tr>
             <tr><th scope="row">Remote path</th><td class="m">Your Tailscale; no relay</td><td>Vendor relay</td><td>Vendor relay</td><td>Vendor relay</td></tr>
             <tr><th scope="row">Price</th><td class="m"><span class="y">$49.99 once</span>, after 7 days free</td><td>$79.99 per year</td><td>$14.99 once</td><td>$29.99 per year or $249.99 lifetime</td></tr>
@@ -151,7 +151,7 @@
 </section>
 <section class="cta-band">
   <div class="wrap">
-    <h2>Your Mac, at 120 fps, on the iPad Pro.</h2>
+    <h2>Your Mac, at 120 fps on iPad Pro, and on your iPhone.</h2>
     <p class="lead narrow">One purchase, forever. No subscription, no account, no relay.</p>
     <div class="cta">
       <a class="btn btn-lg" href="https://apps.apple.com/app/id6850418031">Download on the App Store</a>
@@ -168,7 +168,7 @@
           <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#11141B"/><path d="M18 80V22L50 57 82 22V80" fill="none" stroke="#4FD1FF" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span>Mimac</span>
         </a>
-        <p class="footer-blurb">Remote desktop rebuilt for iPad Pro and Magic Keyboard. One purchase, forever.</p>
+        <p class="footer-blurb">Remote desktop for iPad and iPhone. One purchase, forever.</p>
         <p class="footer-blurb"><a href="mailto:support@mimac.ai">support@mimac.ai</a></p>
       </div>
       <div>
@@ -203,7 +203,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>&copy; 2026 Alo Stories Inc. iPad, iPad Pro, Mac, Mac mini, Mac Studio, macOS and Magic Keyboard are trademarks of Apple Inc. Mimac is not affiliated with Apple.</span>
+      <span>&copy; 2026 Alo Stories Inc. iPad, iPad Pro, iPhone, iPhone Duo, Mac, Mac mini, Mac Studio, macOS and Magic Keyboard are trademarks of Apple Inc. Mimac is not affiliated with Apple.</span>
       <span><a href="/press/">Engineered with Claude</a></span>
     </div>
   </div>
