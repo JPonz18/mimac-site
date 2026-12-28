@@ -55,7 +55,7 @@ the new `width` and `height` in the page if they changed. `assets/press/screensh
 
 ## Video slots (10–20 s each, screen-recorded on the iPad at 60 fps, no audio needed)
 
-iPadOS records at 60 fps; captions on the site already say "captured at 60 fps, Mimac runs at 120".
+iPadOS records at 60 fps, so give a clip the caption "Captured at 60 fps by iPadOS. Mimac runs at 120."
 Export each as HEVC `.mov` (Safari) and H.264 `.mp4` (everything else), 2752×2064 or 1376×1032,
 target 6–10 Mbps. Poster is the matching screenshot above.
 

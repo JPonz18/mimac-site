@@ -4,19 +4,32 @@ SVG device frame (iPad Pro 13" + Magic Keyboard) used as a placeholder while
 real captures are pending.
 
 Run from anywhere:  python3 tools/make-assets.py
-Needs Pillow (pip install pillow). Uses the macOS system font for PNG text.
+Needs Pillow and NumPy (pip install pillow numpy). Uses the macOS system font for
+the text in the Open Graph images; the logo is drawn from tools/logo-paths.json.
 Everything it writes is committed, so the site itself has no build step.
 """
+import json
+import math
 import os
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
+import re
+
+import numpy as np
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BG = (11, 13, 18)
-BG2 = (17, 20, 27)
-ACCENT = (79, 209, 255)
-FG = (242, 244, 248)
-FG2 = (168, 176, 190)
 FONT = "/System/Library/Fonts/SFNS.ttf"
+
+# The app's colours (MimacPad/Brand/Brand.swift): top of the gradient, then bottom.
+CORAL, COBALT, VIOLET = ("#FF9A7E", "#FF3F78"), ("#4F9BFF", "#3A3CF2"), ("#5A2FB0", "#2B0F73")
+# The same two on violet, and what they make together there.
+LIGHT_CORAL, LIGHT_COBALT, LIGHT = ("#FFAB93", "#FF6B93"), ("#8FC0FF", "#6F86FF"), ("#FFFFFF", "#F1E6FF")
+INK = VIOLET[1]
+GROUND = ("#241066", "#140638")     # behind the panes, as in site.css
+WHITE, WHITE2 = (255, 255, 255), (226, 218, 243)
+
+# The logo's outlines, written out by the app's own LogoShape (MimacPad/Brand/MimacLogo.swift).
+with open(os.path.join(ROOT, "tools/logo-paths.json")) as f:
+    LOGO = json.load(f)
 
 
 def font(size, weight="Bold"):
@@ -34,88 +47,138 @@ def out(path):
     return p
 
 
-# ---------------------------------------------------------------- mark (the "M")
-M_PTS = [(0.18, 0.80), (0.18, 0.22), (0.50, 0.57), (0.82, 0.22), (0.82, 0.80)]
+# ---------------------------------------------------------------- drawing outlines
+def rgb(c):
+    return tuple(int(c[i:i + 2], 16) for i in (1, 3, 5))
 
 
-def draw_mark(img, x, y, s, tile=True, color=ACCENT, bg=BG2):
-    """Bold M stroke inside an s×s box at (x, y). Drawn 4× and downsampled by caller."""
-    d = ImageDraw.Draw(img)
-    if tile:
-        d.rounded_rectangle([x, y, x + s, y + s], radius=s * 0.22, fill=bg)
-    pts = [(x + px * s, y + py * s) for px, py in M_PTS]
-    w = s * 0.15
-    d.line(pts, fill=color, width=max(1, int(round(w))), joint="curve")
-    for p in (pts[0], pts[-1]):
-        d.ellipse([p[0] - w / 2, p[1] - w / 2, p[0] + w / 2, p[1] + w / 2], fill=color)
+def outlines(d):
+    """The closed outlines of path data made of M, L, Q, C and Z, as lists of points."""
+    found, pts = [], []
+    for op, rest in re.findall(r"([MLQCZ])([^MLQCZ]*)", d):
+        n = [float(v) for v in rest.split()]
+        if op == "M":
+            pts = [tuple(n)]
+        elif op == "L":
+            pts.append(tuple(n))
+        elif op in "QC":
+            a, e = pts[-1], n[-2:]
+            # A curve with one handle is one with two, each two thirds of the way to it.
+            b, c = (n[0:2], n[2:4]) if op == "C" else [[p[k] + (n[k] - p[k]) * 2 / 3 for k in (0, 1)] for p in (a, e)]
+            for i in range(1, 25):
+                t, u = i / 24, 1 - i / 24
+                pts.append(tuple(u**3 * a[k] + 3 * u * u * t * b[k] + 3 * u * t * t * c[k] + t**3 * e[k] for k in (0, 1)))
+        elif op == "Z":
+            found.append(pts)
+    return found
 
 
-def mark_png(size, tile=True, glow=False, bg=BG2):
+def mask(size, shapes, scale=1.0, x=0.0, y=0.0):
+    """How much of each pixel the shapes cover. A shape inside another is a hole."""
     ss = 4
-    img = Image.new("RGBA", (size * ss, size * ss), (0, 0, 0, 0))
-    draw_mark(img, 0, 0, size * ss, tile=tile, bg=bg)
-    if glow:
-        g = Image.new("RGBA", img.size, (0, 0, 0, 0))
-        gd = ImageDraw.Draw(g)
-        r = size * ss * 0.55
-        cx, cy = size * ss * 0.5, size * ss * 0.42
-        gd.ellipse([cx - r, cy - r, cx + r, cy + r], fill=ACCENT + (70,))
-        g = g.filter(ImageFilter.GaussianBlur(size * ss * 0.18))
-        base = Image.new("RGBA", img.size, (0, 0, 0, 0))
-        ImageDraw.Draw(base).rounded_rectangle([0, 0, size * ss, size * ss], radius=size * ss * 0.22, fill=bg)
-        base.alpha_composite(g)
-        m = Image.new("RGBA", img.size, (0, 0, 0, 0))
-        draw_mark(m, 0, 0, size * ss, tile=False)
-        base.alpha_composite(m)
-        img = base
-    return img.resize((size, size), Image.LANCZOS)
+    m = Image.new("1", (size[0] * ss, size[1] * ss))
+    for pts in shapes:
+        one = Image.new("1", m.size)
+        ImageDraw.Draw(one).polygon([((x + px * scale) * ss, (y + py * scale) * ss) for px, py in pts], fill=1)
+        m = ImageChops.logical_xor(m, one)
+    return m.convert("L").resize(size, Image.BOX)
 
 
-MARK_SVG = (
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">'
-    '<rect width="100" height="100" rx="22" fill="#11141B"/>'
-    '<path d="M18 80V22L50 57 82 22V80" fill="none" stroke="#4FD1FF" stroke-width="15" '
-    'stroke-linecap="round" stroke-linejoin="round"/></svg>\n'
-)
+def gradient(size, colors, start, end):
+    """A straight run from one colour to the other between two points."""
+    yy, xx = np.mgrid[0:size[1], 0:size[0]].astype(np.float32) + 0.5
+    dx, dy = end[0] - start[0], end[1] - start[1]
+    t = np.clip(((xx - start[0]) * dx + (yy - start[1]) * dy) / (dx * dx + dy * dy), 0, 1)[..., None]
+    a, b = (np.array(rgb(c), np.float32) for c in colors)
+    return Image.fromarray(np.uint8(np.round(a + (b - a) * t)), "RGB")
 
-LOGO_SVG = (
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 100" width="420" height="100" role="img" aria-label="Mimac">'
-    '<title>Mimac</title>'
-    '<rect width="100" height="100" rx="22" fill="#11141B"/>'
-    '<path d="M18 80V22L50 57 82 22V80" fill="none" stroke="#4FD1FF" stroke-width="15" '
-    'stroke-linecap="round" stroke-linejoin="round"/>'
-    '<text x="124" y="72" font-family="-apple-system, \'SF Pro Display\', Inter, system-ui, sans-serif" '
-    'font-size="66" font-weight="700" letter-spacing="-2" fill="#F2F4F8">Mimac</text></svg>\n'
-)
+
+def draw_logo(img, x, y, height, light=False, letters=True):
+    """The name, or the M alone, with its top left corner at (x, y). `light`: for light grounds."""
+    s = height / LOGO["height"]
+    coral, cobalt, both = (CORAL, COBALT, VIOLET) if light else (LIGHT_CORAL, LIGHT_COBALT, LIGHT)
+    size, pane = img.size, (242 * s, 417 * s)
+
+    def fill(name, colors, start, end, part=None):
+        m = mask(size, outlines(LOGO[name]), s, x, y)
+        if part:
+            m = ImageChops.multiply(m, mask(size, [part], s, x, y))
+        img.paste(gradient(size, colors, start, end), (0, 0), m)
+
+    first, second = (x, y), (x + 242 * s, y)
+    half = [(313, 0), (626, 0), (626, 446), (313, 446)]
+    fill("web", coral, first, (first[0] + pane[0], y + pane[1]))
+    fill("web", cobalt, second, (second[0] + pane[0], y + pane[1]), half)
+    fill("first", coral, first, (first[0] + pane[0], y + pane[1]))
+    fill("second", cobalt, second, (second[0] + pane[0], y + pane[1]))
+    fill("overlap", both, (x, y), (x, y + height))
+    if letters:
+        img.paste(rgb(INK) if light else WHITE, (0, 0), mask(size, outlines(LOGO["letters"]), s, x, y))
+
+
+# ---------------------------------------------------------------- logo files and icons
+def logo_svg(light=False, letters=True, tile=None):
+    """`tile`: the M's share of the width of a rounded violet square."""
+    coral, cobalt, both = (CORAL, COBALT, VIOLET) if light else (LIGHT_CORAL, LIGHT_COBALT, LIGHT)
+    w, h = (LOGO["width"] if letters else LOGO["markWidth"]), LOGO["height"]
+
+    def run(name, colors, x1, y1, x2, y2):
+        return ('<linearGradient id="%s" gradientUnits="userSpaceOnUse" x1="%g" y1="%g" x2="%g" y2="%g">'
+                '<stop stop-color="%s"/><stop offset="1" stop-color="%s"/></linearGradient>' % (name, x1, y1, x2, y2, *colors))
+
+    defs = (run("a", coral, 0, 0, 242, 417) + run("b", cobalt, 242, 0, 484, 417) + run("o", both, 0, 0, 0, 446)
+            + '<clipPath id="r"><path d="M313 0H626V446H313Z"/></clipPath>')
+    art = ('<path fill="url(#a)" d="%(web)s"/><path fill="url(#b)" clip-path="url(#r)" d="%(web)s"/>'
+           '<path fill="url(#a)" d="%(first)s"/><path fill="url(#b)" d="%(second)s"/><path fill="url(#o)" d="%(overlap)s"/>' % LOGO)
+    if letters:
+        art += '<path fill="%s" fill-rule="evenodd" d="%s"/>' % (INK if light else "#fff", LOGO["letters"])
+    box, size = "0 0 %g %g" % (w, h), 'width="%g" height="100"' % round(w / h * 100, 1)
+    if tile:
+        s = 1024 * tile / w
+        defs += run("v", VIOLET, 0, 0, 1024, 1024)
+        art = ('<rect width="1024" height="1024" rx="230" fill="url(#v)"/><g transform="translate(%.1f %.1f) scale(%.4f)">%s</g>'
+               % (512 - w * s / 2, 515 - h * s / 2, s, art))
+        box, size = "0 0 1024 1024", 'width="100" height="100"'
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="%s" %s role="img" aria-label="Mimac"><title>Mimac</title>'
+            '<defs>%s</defs>%s</svg>\n' % (box, size, defs, art))
+
+
+def icon_png(size, share=626 / 1024, corner=0.0):
+    """The app icon: the M on violet. Small ones have a larger M and rounded corners."""
+    img = gradient((size, size), VIOLET, (0, 0), (size, size))
+    h = size * share * LOGO["height"] / LOGO["markWidth"]
+    draw_logo(img, size * (1 - share) / 2, size * 515 / 1024 - h / 2, h, letters=False)
+    if corner:
+        img = img.convert("RGBA")
+        big = Image.new("L", (size * 4, size * 4))
+        ImageDraw.Draw(big).rounded_rectangle([0, 0, size * 4 - 1, size * 4 - 1], radius=size * 4 * corner, fill=255)
+        img.putalpha(big.resize((size, size), Image.BOX))
+    return img
 
 
 def icons():
-    with open(out("favicon.svg"), "w") as f:
-        f.write(MARK_SVG)
-    with open(out("assets/press/mimac-mark.svg"), "w") as f:
-        f.write(MARK_SVG)
-    with open(out("assets/press/mimac-logo.svg"), "w") as f:
-        f.write(LOGO_SVG)
-    # ICO with 16/32/48
-    frames = [mark_png(s) for s in (16, 32, 48)]
-    frames[0].save(out("favicon.ico"), format="ICO", sizes=[(16, 16), (32, 32), (48, 48)],
-                   append_images=frames[1:])
-    mark_png(180, glow=True).convert("RGB").save(out("apple-touch-icon.png"), optimize=True)
-    mark_png(1024, glow=True).convert("RGB").save(out("assets/press/mimac-icon-1024.png"), optimize=True)
-    mark_png(512, glow=True).convert("RGB").save(out("assets/press/mimac-icon-512.png"), optimize=True)
-    # Wordmarks (transparent background): light-on-dark and dark-on-light, 2x
-    for name, color, tile_bg in (("mimac-wordmark-on-dark.png", FG, BG2), ("mimac-wordmark-on-light.png", (11, 13, 18), (11, 13, 18))):
-        ss = 2
-        f = font(132 * ss, "Bold")
-        tw = int(f.getlength("Mimac"))
-        H = 200 * ss
-        img = Image.new("RGBA", (H + 48 * ss + tw + 20 * ss, H), (0, 0, 0, 0))
-        m = mark_png(H, glow=False, bg=tile_bg)
-        img.alpha_composite(m, (0, 0))
-        d = ImageDraw.Draw(img)
-        d.text((H + 44 * ss, H * 0.5), "Mimac", font=f, fill=color, anchor="lm")
-        img = img.resize((img.width // 2, img.height // 2), Image.LANCZOS)
-        img.save(out("assets/press/" + name), optimize=True)
+    for name, svg in (("favicon.svg", logo_svg(letters=False, tile=0.74)),
+                      ("assets/press/mimac-mark.svg", logo_svg(letters=False, tile=626 / 1024)),
+                      ("assets/press/mimac-logo.svg", logo_svg()),
+                      ("assets/press/mimac-logo-on-light.svg", logo_svg(light=True))):
+        with open(out(name), "w") as f:
+            f.write(svg)
+    frames = [icon_png(s, share=0.78, corner=0.22) for s in (16, 32, 48)]
+    # From the largest: sizes larger than the picture that is saved are left out.
+    frames[2].save(out("favicon.ico"), format="ICO", sizes=[(16, 16), (32, 32), (48, 48)], append_images=frames[:2])
+    icon_png(180).save(out("apple-touch-icon.png"), optimize=True)
+    icon_png(1024).save(out("assets/press/mimac-icon-1024.png"), optimize=True)
+    icon_png(512).save(out("assets/press/mimac-icon-512.png"), optimize=True)
+    # The name on a clear background, for people who cannot use the SVG.
+    for name, light in (("mimac-wordmark-on-dark.png", False), ("mimac-wordmark-on-light.png", True)):
+        size = (round(LOGO["width"] / LOGO["height"] * 400), 400)
+        flat = Image.new("RGB", size, rgb(INK) if light else WHITE)
+        draw_logo(flat, 0, 0, 400, light=light)
+        alpha = Image.new("L", size)
+        for part in ("web", "first", "second", "letters"):
+            alpha = ImageChops.lighter(alpha, mask(size, outlines(LOGO[part]), 400 / LOGO["height"]))
+        flat.putalpha(alpha)
+        flat.save(out("assets/press/" + name), optimize=True)
 
 
 # ---------------------------------------------------------------- Open Graph images
@@ -133,31 +196,62 @@ def wrap(text, f, width):
     return lines
 
 
-def og(name, title, subtitle):
+def balanced(text, f, width):
+    """The same number of lines, as even as they can be, so that no word is left alone."""
+    many = len(wrap(text, f, width))
+    while len(wrap(text, f, width - 8)) == many and max(map(f.getlength, text.split())) < width - 8:
+        width -= 8
+    return wrap(text, f, width)
+
+
+def pane(cx, cy, half_w, half_h, radius, lean):
+    """The outline of a pane that leans `lean` radians, clockwise."""
+    pts = []
+    for sx, sy, start in ((1, -1, -90), (1, 1, 0), (-1, 1, 90), (-1, -1, 180)):
+        for i in range(17):
+            a = math.radians(start + i * 90 / 16)
+            px, py = sx * (half_w - radius) + radius * math.cos(a), sy * (half_h - radius) + radius * math.sin(a)
+            pts.append((cx + px * math.cos(lean) - py * math.sin(lean), cy + px * math.sin(lean) + py * math.cos(lean)))
+    return pts
+
+
+def glass(W, H):
+    """The two panes, each the other's mirror image, and the violet they make where they overlap."""
+    img = gradient((W, H), GROUND, (0, 0), (0, H))
+    left = mask((W, H), [pane(W / 2 - 104, H / 2, 520, 285, 74, 0.05)])
+    right = left.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+    both = ImageChops.multiply(left, right)
+    for m, colors, run in ((left, CORAL, (0, W * 0.5)), (right, COBALT, (W * 0.55, W))):
+        shade = m.filter(ImageFilter.GaussianBlur(28)).point(lambda v: v * 0.45)
+        img.paste(rgb("#0E0330"), (0, 14), shade)
+        img.paste(gradient((W, H), colors, (run[0], 0), (run[1], H)), (0, 0), m)
+    img.paste(rgb("#0E0330"), (0, 10), both.filter(ImageFilter.GaussianBlur(22)).point(lambda v: v * 0.4))
+    img.paste(gradient((W, H), VIOLET, (W * 0.3, 0), (W * 0.7, H)), (0, 0), both)
+    return img
+
+
+def og(name, title, subtitle, ground=[]):
     W, H = 1200, 630
-    img = Image.new("RGB", (W, H), BG)
-    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    gd = ImageDraw.Draw(glow)
-    gd.ellipse([700, -420, 1500, 380], fill=ACCENT + (46,))
-    glow = glow.filter(ImageFilter.GaussianBlur(120))
-    img = Image.alpha_composite(img.convert("RGBA"), glow)
+    if not ground:
+        ground.append(glass(W, H))
+        draw_logo(ground[0], (W - 48 * LOGO["width"] / LOGO["height"]) / 2, 112, 48)
+    img = ground[0].copy()
     d = ImageDraw.Draw(img)
-    d.line([(0, H - 1), (W, H - 1)], fill=(30, 34, 44), width=2)
-    img.alpha_composite(mark_png(64), (72, 64))
-    d = ImageDraw.Draw(img)
-    d.text((156, 96), "Mimac", font=font(40, "Bold"), fill=FG, anchor="lm")
-    tf = font(64, "Bold")
-    lines = wrap(title, tf, 1000)[:3]
-    y = 236
+    size = 62
+    while len(wrap(title, font(size), 700)) > 2 and size > 48:
+        size -= 2
+    lines, small = balanced(title, font(size), 700), font(28, "Regular")
+    below = balanced(subtitle, small, 640)
+    tall = len(lines) * size * 1.16 + 22 + len(below) * 38
+    y = 350 - tall / 2
     for ln in lines:
-        d.text((72, y), ln, font=tf, fill=FG)
-        y += 78
-    if subtitle:
-        for ln in wrap(subtitle, font(30, "Regular"), 1000)[:2]:
-            d.text((72, y + 14), ln, font=font(30, "Regular"), fill=FG2)
-            y += 42
-    d.text((W - 72, H - 64), "mimac.ai", font=font(28, "Semibold"), fill=FG2, anchor="rm")
-    img = img.convert("RGB").quantize(colors=96, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.FLOYDSTEINBERG)
+        d.text((W / 2, y + size * 0.58), ln, font=font(size), fill=WHITE, anchor="mm")
+        y += size * 1.16
+    y += 22
+    for ln in below:
+        d.text((W / 2, y + 19), ln, font=small, fill=WHITE2, anchor="mm")
+        y += 38
+    d.text((W / 2, 530), "mimac.ai", font=font(24, "Semibold"), fill=WHITE2, anchor="mm")
     img.save(out("assets/og/%s.png" % name), optimize=True)
 
 
