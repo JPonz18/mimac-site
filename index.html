@@ -24,7 +24,9 @@
 <meta name="twitter:description" content="Remote desktop for iPad and iPhone. The iPad's exact resolution at 120 fps, touch controls on iPhone, your camera as a Mac webcam. Free for 7 days, then $49.99 once.">
 <meta name="twitter:image" content="https://mimac.ai/assets/og/home.png">
 <link rel="stylesheet" href="/assets/site.css?v=b7552c5">
-<noscript><style>.nav-toggle{display:none!important}.menu{display:flex!important;position:static!important;flex-direction:row!important;flex-wrap:wrap;gap:.6rem 1.2rem!important;padding:0 0 .9rem!important;border:0!important;width:100%}.menu a{padding:0!important;border:0!important;font-size:.95rem!important}.nav-inner{flex-wrap:wrap}</style></noscript>
+<link rel="stylesheet" href="/assets/home.css?v=661632c">
+<script>document.documentElement.classList.add("js")</script>
+<noscript><style>.nav-toggle{display:none!important}.menu{display:flex!important;position:static!important;flex-direction:row!important;flex-wrap:wrap;gap:.6rem 1.2rem!important;padding:0 0 .9rem!important;border:0!important;width:100%}.menu a{padding:0!important;border:0!important;font-size:.95rem!important}.nav-inner{flex-wrap:wrap}.home .nav{margin-bottom:0!important}</style></noscript>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -37,7 +39,11 @@
       "url": "https://mimac.ai/",
       "logo": "https://mimac.ai/assets/press/mimac-icon-1024.png",
       "email": "support@mimac.ai",
-      "founder": {"@type": "Person", "name": "Justin Ponczek"}
+      "founder": {"@type": "Person", "name": "Justin Ponczek"},
+      "brand": [
+        {"@type": "Brand", "name": "Mimac", "url": "https://mimac.ai/"},
+        {"@type": "Brand", "name": "Storywish", "url": "https://storywish.ai/"}
+      ]
     },
     {
       "@type": "WebSite",
@@ -89,7 +95,7 @@
 }
 </script>
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="wrap nav-inner">
@@ -110,32 +116,50 @@
 <main id="main">
 
 <!-- ===== Hero ===== -->
-<section class="hero">
-  <div class="wrap">
-    <div class="on-glass">
-      <div class="panes" aria-hidden="true"><i class="pane pane-cobalt"></i><i class="pane pane-coral"><i class="pane-both"></i></i></div>
+<section class="hero2">
+  <div class="duet duet-hero" data-duet aria-hidden="true"><i class="pane pane-cobalt"></i><i class="pane pane-coral"><i class="pane-both"></i></i></div>
+  <div class="wide hero2-grid">
+    <div class="hero2-copy">
       <p class="eyebrow">Remote desktop for iPad and iPhone</p>
-      <h1>Your Mac, at 120&nbsp;fps on iPad&nbsp;Pro, and on your iPhone.</h1>
-      <p class="lead">Mimac turns an iPad Pro and Magic Keyboard into the best display and input device a Mac mini or Mac Studio can have. On iPhone, you run the same Mac by touch, and iPhone Duo stands up like a laptop. Native resolution, no HDMI dummy plug. Real trackpad gestures. Apple Pencil markup. Your microphone and camera on your Mac. No account, no relay servers, no subscription.</p>
+      <h1><span class="meet-l">Your Mac</span> <span class="meet-r">and your <em class="turn"><span>iPad,</span><span aria-hidden="true">iPhone,</span></em></span> <span class="meet-up">as one.</span></h1>
+      <p class="lead">Mimac puts your Mac on an iPad&nbsp;Pro at its exact resolution, at 120&nbsp;fps on your local network. On iPhone you run the same Mac by touch, and iPhone&nbsp;Duo stands up like a laptop. Your Pencil, microphone and camera all work on it.</p>
       <div class="cta">
         <a class="btn btn-lg" href="https://apps.apple.com/app/id6850418031">Download on the App Store</a>
         <a class="btn btn-lg btn-ghost" href="/mac/">Get Mimac Connect for Mac</a>
       </div>
       <p class="fine"><b>Free for 7 days</b>&nbsp;&middot; <b>Then $49.99 once</b>&nbsp;&middot; <b>No subscription</b></p>
     </div>
-    <div class="device">
-      <!-- A clip can take this picture's place: a muted, looping <video class="device-screen"> with it as the poster. See assets/img/README.md -->
-      <img class="device-screen" src="/assets/img/shots/desktop@1x.webp" srcset="/assets/img/shots/desktop@1x.webp 1032w, /assets/img/shots/desktop@2x.webp 2064w" sizes="(max-width: 1120px) 83vw, 894px" alt="A Mac desktop with a browser and a code editor, filling an iPad Pro on a Magic Keyboard" width="1376" height="1032" fetchpriority="high">
-      <img class="device-frame" src="/assets/img/ipad-frame.svg" alt="" width="1600" height="1344">
-      <img class="device-phone" src="/assets/img/shots/iphone-duo-laptop@2x.webp" alt="The same Mac on an iPhone Duo standing half open like a laptop, with a keyboard below the fold" width="1160" height="1373">
-    </div>
+    <figure class="film" data-film>
+      <div class="pad pad-hero">
+        <video muted loop playsinline preload="metadata" poster="/assets/video/mimac.webp" width="1376" height="1032" aria-label="Mimac on an iPad Pro. Apple Pencil marks up a page of a picture book on the Mac, the screenshot goes to Codex, Codex changes the page, one finger takes a screenshot, and a FaceTime call uses the iPad's camera and microphone.">
+          <source src="/assets/video/mimac-small.mp4" type="video/mp4" media="(max-width: 700px)">
+          <source src="/assets/video/mimac.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="film-bar">
+        <button class="film-play" type="button" aria-label="Pause the film"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><path class="i-play" d="M8 5l11 7-11 7z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+        <div class="film-words">
+          <p class="film-say" aria-live="off">Your whole Mac fills the iPad.</p>
+          <div class="film-steps">
+            <button type="button" data-at="0" data-say="Your whole Mac fills the iPad." aria-label="Your whole Mac fills the iPad"><i></i></button>
+            <button type="button" data-at="4" data-say="Circle it with Apple Pencil. One tap copies the screenshot." aria-label="Mark up the screen with Apple Pencil"><i></i></button>
+            <button type="button" data-at="10.3" data-say="Option+Tab switches your Mac's apps." aria-label="Switch apps with Option+Tab"><i></i></button>
+            <button type="button" data-at="12.5" data-say="Paste it into Codex, and say the rest into the iPad's mic." aria-label="Speak to Codex through the iPad's microphone"><i></i></button>
+            <button type="button" data-at="17" data-say="Codex gets to work on your Mac." aria-label="Codex works on the Mac"><i></i></button>
+            <button type="button" data-at="24.1" data-say="Back in Safari, the page number is gold." aria-label="The finished change in Safari"><i></i></button>
+            <button type="button" data-at="25.9" data-say="Drag one finger to take a screenshot." aria-label="Take a screenshot with one finger"><i></i></button>
+            <button type="button" data-at="29" data-say="On a call, your Mac uses the iPad's camera and mic." aria-label="Use the iPad's camera and microphone on a call"><i></i></button>
+          </div>
+        </div>
+      </div>
+      <figcaption>Recorded in the Mimac app, with the waiting shortened. The picture book on screen comes from <a href="https://storywish.ai/">Storywish, personalized children's books</a> from the makers of Mimac.</figcaption>
+    </figure>
   </div>
-  <div class="hero-fade"></div>
 </section>
 
-<!-- ===== Proof strip ===== -->
-<section class="proof" aria-label="Key facts">
-  <div class="wrap proof-grid">
+<!-- ===== Facts ===== -->
+<section class="facts" aria-label="Key facts">
+  <div class="wide facts-grid">
     <div><b>120 fps</b><span>on iPad Pro, on your local network</span></div>
     <div><b>1:1</b><span>your iPad's resolution, no dongle</span></div>
     <!-- Latency slot: add "<div><b>N ms</b><span>glass to glass on LAN, measured</span></div>" once MEASURING.md has been run. -->
@@ -145,359 +169,280 @@
 </section>
 
 <!-- ===== iPhone Duo ===== -->
-<section class="section hash-target" id="iphone-duo">
-  <div class="section-head">
+<section class="duo hash-target" id="iphone-duo">
+  <div class="big-head">
     <p class="eyebrow">On iPhone Duo</p>
-    <h2>Unfold your Mac.</h2>
-    <p class="lead">Open iPhone Duo and your whole desktop fills the screen, with every control beside it.</p>
+    <h2><span class="part-l">Unfold</span> <span class="part-r">your Mac.</span></h2>
   </div>
-  <div class="wrap">
-    <img class="shot-wide" src="/assets/img/shots/iphone-duo-open@2x.webp" alt="A whole Mac desktop on an open iPhone Duo held sideways, with a bar of controls and a scrolling pill to the right of it" width="2080" height="1486" loading="lazy">
-    <div class="shots">
-      <figure class="shot shot-tall">
-        <figcaption><h3>Stand it up like a laptop</h3><p>Half open, your Mac is above the fold and a full keyboard is below it, with a row of Mac keys. Close the keyboard and the lower half is a trackpad.</p></figcaption>
-        <img src="/assets/img/shots/iphone-duo-laptop@2x.webp" alt="iPhone Duo half open like a laptop: a note on the Mac above the fold, a keyboard with a row of Mac keys below it" width="1160" height="1373" loading="lazy">
-        <img src="/assets/img/shots/iphone-duo-trackpad@2x.webp" alt="The same iPhone Duo with the keyboard closed: a trackpad and the bar of controls below the fold" width="1160" height="1373" loading="lazy">
-      </figure>
-      <figure class="shot shot-over">
-        <figcaption><h3>Draw on it with Apple Pencil</h3><p>The picture pauses while you draw. One tap copies it with your notes, on your iPhone and your Mac.</p></figcaption>
-        <img src="/assets/img/shots/iphone-duo-pencil@2x.webp" alt="Apple Pencil drawing a red arrow and the words Love this on the Mac's screen" width="1160" height="826" loading="lazy">
-      </figure>
-      <figure class="shot shot-bleed">
-        <figcaption><h3>Scroll with one thumb</h3><p>Hold Scrollspace, the pill beside your Mac, above or below its middle. The further from the middle, the faster it goes.</p></figcaption>
-        <img src="/assets/img/shots/iphone-duo-scrollspace@2x.webp" alt="Scrollspace, a tall pill beside the Mac's screen, held below its middle. The scale next to it reads faster up, stops, faster down" width="1100" height="852" loading="lazy">
-      </figure>
-      <figure class="shot">
-        <figcaption><h3>Take a screenshot with one finger</h3><p>Tap the screenshot button and slide across what you want. It is copied to your iPhone and your Mac. Four fingers do it without the button.</p></figcaption>
-        <img src="/assets/img/shots/iphone-duo-screenshot@2x.webp" alt="A finger marking out a picture on the Mac's screen with a blue rectangle" width="1160" height="829" loading="lazy">
-      </figure>
-      <figure class="shot">
-        <figcaption><h3>Fold it, and it still fits</h3><p>The whole Mac sits above the keyboard on the outer screen. Fold or unfold it during a session, and your windows stay where they are.</p></figcaption>
-        <img src="/assets/img/shots/iphone-duo-folded@2x.webp" alt="A folded iPhone Duo with the whole Mac above the keyboard, in front of an open one" width="1160" height="668" loading="lazy">
-      </figure>
+  <div class="wide duo-track">
+    <div class="duo-stage" aria-hidden="true">
+      <div class="duet duet-duo"><i class="pane pane-cobalt"></i><i class="pane pane-coral"><i class="pane-both"></i></i></div>
+      <div class="duo-shadow"></div>
+      <div class="duo-room">
+        <div class="rig">
+          <div class="half half-l">
+            <div class="face face-out"><div class="glass"><img data-src="/assets/img/duo/folded.webp" alt=""></div></div>
+            <i class="slice"></i><i class="slice"></i><i class="slice"></i>
+            <div class="face face-in"><div class="glass">
+              <div class="land"><img data-src="/assets/img/duo/open.webp" alt=""></div>
+              <div class="port"><img data-src="/assets/img/duo/keyboard.webp" alt=""><b class="typed"><s></s></b><img class="p-track" data-src="/assets/img/duo/trackpad.webp" alt=""><i class="arrow"></i></div>
+            </div></div>
+          </div>
+          <div class="half half-r">
+            <div class="face face-out"></div>
+            <i class="slice"></i><i class="slice"></i><i class="slice"></i>
+            <div class="face face-in"><div class="glass">
+              <div class="land"><img data-src="/assets/img/duo/open.webp" alt=""></div>
+              <div class="port"><img data-src="/assets/img/duo/keyboard.webp" alt=""><i class="key"></i><img class="p-track" data-src="/assets/img/duo/trackpad.webp" alt=""><i class="tip tip-track"></i></div>
+            </div></div>
+          </div>
+          <div class="flat">
+            <div class="lay lay-pencil">
+              <img data-src="/assets/img/duo/markup.webp" alt="">
+              <svg viewBox="0 0 951 669"><defs><mask id="inked" maskUnits="userSpaceOnUse" x="0" y="0" width="951" height="669"><path class="ink-path" pathLength="100" d="M492 203L500 200L510 197L520 193L532 190L544 187L559 184L574 182L590 181L607 180L625 180L644 181L663 184L683 187L704 192L724 199L744 208L764 219L783 233L799 250L812 271L818 294L815 319L805 342L789 361L770 377L748 390L724 401L700 409L674 414L649 418L623 420L598 420L573 418L548 414L524 408L500 400L478 390L458 378L440 364L424 347L414 328L408 307L409 286L416 267L426 250L439 236L453 225L467 216L482 208L495 202L509 197L521 193L533 190L544 188L554 186L562 184L114 179L114 182L114 186L113 191L113 198L113 204L113 211L113 218L114 225L115 231L117 236L121 234L123 232L142 206L140 207L136 209L133 212L131 216L131 222L132 228L135 233L141 236L147 233L151 228L153 223L153 217L151 212L148 209L145 207L143 206L161 207L161 210L162 213L164 217L165 222L167 228L170 233L174 233L176 228L178 222L180 217L181 213L182 210L183 207L191 222L194 222L198 221L202 221L208 221L213 218L211 212L207 207L201 205L195 209L191 215L190 222L192 229L195 234L200 236L206 235L210 233L213 232L216 230L262 207L262 205L264 202L266 200L269 198L273 197L278 197L282 200L286 204L287 209L285 215L282 220L277 224L272 229L267 233L263 238L261 238L257 233L252 229L247 224L242 220L239 215L237 209L238 204L242 200L246 197L251 197L255 198L258 200L260 202L262 205L262 207L300 232L303 233L307 236L313 238L319 241L326 244L333 247L341 250L349 253L358 256L366 257L374 258L381 258L388 258L394 257L399 256L402 256L386 242L388 243L392 245L397 248L402 251L406 256L403 262L399 266L395 269L392 272L390 274" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><image data-href="/assets/img/duo/ink.webp" width="951" height="669" mask="url(#inked)"/></svg>
+            </div>
+            <div class="lay lay-shot">
+              <img data-src="/assets/img/duo/open.webp" alt="">
+              <img class="bit bit-on" data-src="/assets/img/duo/shot-on.webp" alt="">
+              <i class="marquee"></i><i class="tip tip-shot"></i>
+              <img class="bit bit-said" data-src="/assets/img/duo/copied.webp" alt="">
+            </div>
+            <div class="lay lay-scroll">
+              <img data-src="/assets/img/duo/site.webp" alt="">
+              <div class="page"><img data-src="/assets/img/duo/page.webp" alt=""></div>
+              <img class="bit bit-down" data-src="/assets/img/duo/scroll-down.webp" alt=""><i class="tip tip-scroll"></i>
+            </div>
+          </div>
+          <i class="copy-card copy-l"><img data-src="/assets/img/duo/open.webp" alt=""><b>iPhone</b></i>
+          <i class="copy-card copy-r"><img data-src="/assets/img/duo/open.webp" alt=""><b>Mac</b></i>
+          <img class="stylus" data-src="/assets/img/duo/pencil.webp" alt="">
+        </div>
+      </div>
     </div>
+    <ol class="duo-steps">
+      <li><h3>Folded, it already fits</h3><p>Your whole Mac shows on the outer screen, with the controls under your thumb.</p><img class="still" src="/assets/img/shots/iphone-duo-folded@2x.webp" alt="A folded iPhone Duo with the whole Mac above the keyboard, in front of an open one" width="1160" height="668" loading="lazy"></li>
+      <li><h3>Open it, and so does your desktop</h3><p>The Mac grows to fill the big screen, with every control beside it. Fold or unfold during a session, and your windows stay where they are.</p><img class="still" src="/assets/img/shots/iphone-duo-open@2x.webp" alt="A whole Mac desktop on an open iPhone Duo held sideways, with a bar of controls and a scrolling pill to the right of it" width="2080" height="1486" loading="lazy"></li>
+      <li><h3>Stand it up like a laptop</h3><p>Half open, your Mac is above the fold and a full keyboard is below it, with a row of Mac keys.</p><img class="still" src="/assets/img/shots/iphone-duo-laptop@2x.webp" alt="iPhone Duo half open like a laptop: a note on the Mac above the fold, a keyboard with a row of Mac keys below it" width="1160" height="1373" loading="lazy"></li>
+      <li><h3>Or make it a trackpad</h3><p>Close the keyboard and the lower half is all trackpad. Your finger moves below the fold, the pointer moves above it.</p><img class="still" src="/assets/img/shots/iphone-duo-trackpad@2x.webp" alt="The same iPhone Duo with the keyboard closed: a trackpad and the bar of controls below the fold" width="1160" height="1373" loading="lazy"></li>
+      <li><h3>Draw on it with Apple Pencil</h3><p>The picture pauses while you draw. One tap copies it with your notes, on your iPhone and your Mac.</p><img class="still" src="/assets/img/shots/iphone-duo-pencil@2x.webp" alt="Apple Pencil circling a family in a picture book on the Mac's screen, next to the handwritten word love" width="1160" height="874" loading="lazy"></li>
+      <li><h3>Take a screenshot with one finger</h3><p>Tap the screenshot button and slide across what you want. It lands on both clipboards at once. Four fingers do it without the button.</p><img class="still" src="/assets/img/shots/iphone-duo-screenshot@2x.webp" alt="A finger marking out a picture on the Mac's screen with a blue rectangle" width="1160" height="829" loading="lazy"></li>
+      <li><h3>Scroll with one thumb</h3><p>Hold Scrollspace, the pill beside your Mac, above or below its middle. The further from the middle, the faster it goes.</p><img class="still" src="/assets/img/shots/iphone-duo-scrollspace@2x.webp" alt="Scrollspace, a tall pill beside the Mac's screen, held below its middle. The scale next to it reads faster up, stops, faster down" width="1100" height="852" loading="lazy"></li>
+    </ol>
   </div>
 </section>
 
 <!-- ===== iPhone ===== -->
-<section class="section section-alt hash-target" id="iphone">
-  <div class="wrap split split-phone">
+<section class="scene scene-phone hash-target" id="iphone" data-scene>
+  <div class="wide scene-grid">
     <div class="copy">
       <p class="eyebrow">On iPhone</p>
-      <h2>The same Mac, by touch.</h2>
+      <h2>The same Mac, by&nbsp;touch.</h2>
       <p class="lead">Your Mac makes a sharp desktop for the iPhone, at least 1,280 points wide and shaped to its screen. Pinch to zoom in on it. Turning the phone never moves your windows.</p>
-      <ul class="feature-list">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 013 0V11"/><path d="M12 10.5a1.5 1.5 0 013 0V12a1.5 1.5 0 013 0v3a6 6 0 01-6 6 6 6 0 01-5-2.7L4.6 15a1.5 1.5 0 012.4-1.8L9 15v-4"/></svg><span><strong>Click, scroll and drag.</strong> Slide one finger to move the pointer, then tap anywhere to click, twice to double-click. Slide two fingers to scroll. Hold, then slide, to drag. Hold and lift, or tap with two fingers, to right-click. You can switch to clicking exactly what you touch.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/></svg><span><strong>Type, copy and paste.</strong> Use the iPhone keyboard, with a row of Mac keys above it: Command, Option, Control, Escape, Tab and the arrows. Copy and paste have their own buttons.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3M9 21h6"/></svg><span><strong>Or say it.</strong> Tap the microphone and speak, and your words are typed where the pointer is. Speech becomes text on the iPhone. Only the text goes to the Mac.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3"/></svg><span><strong>Take a screenshot with one finger.</strong> Tap the screenshot button and slide across what you want, or put four fingers down around it. It is copied to the iPhone and the Mac.</span></li>
-      </ul>
+      <dl class="notes">
+        <div><dt>Click, scroll and drag</dt><dd>Slide one finger to move the pointer and tap anywhere to click. Two fingers scroll. Hold, then slide, to drag. Hold and lift to right-click. You can switch to clicking exactly what you touch.</dd></div>
+        <div><dt>Type, copy and paste</dt><dd>The iPhone keyboard gets a row of Mac keys above it: Command, Option, Control, Escape, Tab and the arrows. Copy and paste have their own buttons.</dd></div>
+        <div><dt>Or say it</dt><dd>Tap the microphone and speak, and your words are typed where the pointer is. Speech becomes text on the iPhone. Only the text goes to the Mac.</dd></div>
+        <div><dt>Screenshot with one finger</dt><dd>Tap the screenshot button and slide across what you want, or put four fingers down around it. It is copied to the iPhone and the Mac.</dd></div>
+      </dl>
     </div>
-    <div class="media">
-      <img src="/assets/img/shots/iphone@2x.webp" alt="A note on the Mac, zoomed in on an iPhone, with a row of Mac keys and the iPhone keyboard below it" width="720" height="1509" loading="lazy">
+    <div class="media twin">
+      <div class="duet duet-v" data-duet aria-hidden="true"><i class="pane pane-cobalt"></i><i class="pane pane-coral"><i class="pane-both"></i></i></div>
+      <div class="slim slim-side"><img src="/assets/img/shots/iphone-sideways@2x.webp" alt="A Mac showing a picture book on an iPhone held sideways, with the controls to the right" width="1568" height="721" loading="lazy"></div>
+      <div class="slim slim-up"><img src="/assets/img/shots/iphone-upright@2x.webp" alt="A note on the Mac, zoomed in on an iPhone, with a row of Mac keys and the iPhone keyboard below it" width="804" height="1748" loading="lazy"></div>
     </div>
   </div>
 </section>
 
-<!-- ===== Built for iPad Pro + Magic Keyboard ===== -->
-<section class="section">
-  <div class="wrap split">
+<!-- ===== iPad Pro + Magic Keyboard ===== -->
+<section class="scene scene-rev" id="ipad" data-scene>
+  <div class="wide scene-grid">
     <div class="copy">
-      <p class="eyebrow">Built for iPad Pro and Magic Keyboard</p>
-      <h2>Nothing in the way.</h2>
-      <p class="lead">On the iPad there are no on-screen buttons, toolbars or floating controls. Every pixel is your Mac. Mimac's own controls live where iPadOS keeps them: in the menu bar.</p>
-      <ul class="feature-list">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="7" height="7" rx="1.5"/><rect x="14" y="5" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span><strong>Option+Tab is your Mac's app switcher.</strong> Rendered on the iPad with the Mac's live app list and icons, so it appears instantly. Command+Tab stays iPadOS's.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/></svg><span><strong>Every keyboard shortcut reaches the Mac,</strong> including the ones iPadOS normally keeps for itself. Command+Space, Command+Q, Control+arrows: they all do what they do at your desk.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg><span><strong>Menus in the iPadOS menu bar.</strong> Connect, disconnect, tuning and diagnostics are one glance away and never cover your work.</span></li>
-      </ul>
+      <p class="eyebrow">iPad Pro and Magic Keyboard</p>
+      <h2>Nothing in the&nbsp;way.</h2>
+      <p class="lead">On the iPad there are no on-screen buttons, toolbars or floating controls. Every pixel is your Mac. Mimac's own controls live in the iPadOS menu bar.</p>
+      <dl class="notes">
+        <div><dt>Option+Tab is your Mac's app switcher</dt><dd>It is drawn on the iPad with the Mac's live app list and icons, so it appears instantly. Command+Tab stays iPadOS's.</dd></div>
+        <div><dt>Every shortcut reaches the Mac</dt><dd>Including the ones iPadOS normally keeps for itself. Command+Space, Command+Q and Control+arrows do what they do at your desk.</dd></div>
+      </dl>
     </div>
     <div class="media">
-      <div class="device">
-        <img class="device-screen" src="/assets/img/scene-switcher.svg" alt="The Option+Tab app switcher drawn over a macOS desktop inside Mimac" width="1376" height="1032" loading="lazy">
-        <img class="device-frame" src="/assets/img/ipad-frame.svg" alt="" width="1600" height="1344" loading="lazy">
-      </div>
+      <div class="duet duet-v" data-duet aria-hidden="true"><i class="pane pane-cobalt"></i><i class="pane pane-coral"><i class="pane-both"></i></i></div>
+      <div class="pad"><video data-clip="10.6,12.1" data-rate="0.4" muted playsinline preload="none" poster="/assets/video/switch.webp" width="1376" height="1032" aria-label="The Option+Tab app switcher over the Mac's desktop, moving from Safari to Terminal"><source src="/assets/video/mimac-small.mp4" type="video/mp4" media="(max-width: 700px)"><source src="/assets/video/mimac.mp4" type="video/mp4"></video></div>
     </div>
   </div>
 </section>
 
-<!-- ===== Feels like a MacBook ===== -->
-<section class="section section-alt">
-  <div class="wrap split split-rev">
+<!-- ===== Gestures ===== -->
+<section class="scene" id="gestures" data-scene>
+  <div class="wide scene-grid">
     <div class="copy">
       <p class="eyebrow">Feels like a MacBook</p>
-      <h2>Gestures that behave.</h2>
-      <p class="lead">Two-finger scrolling with real momentum. Pinch to zoom in Figma, Photoshop and Maps, delivered to macOS as genuine magnify gestures rather than fake keystrokes. Pointer precision, click, drag, right-click.</p>
-      <ul class="feature-list">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M8 8l4-4 4 4M8 16l4 4 4-4"/></svg><span><strong>Scroll phases and momentum</strong> tuned against a MacBook trackpad, so flicks coast and stop the way you expect.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M4 4l4 4M20 4l-4 4M4 20l4-4M20 20l-4-4"/></svg><span><strong>Pinch is a real magnify event,</strong> so apps that zoom on a MacBook zoom here. If a macOS update ever changes that, a Control+scroll fallback is one switch away.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l14 9-6 1.5L9 20z"/></svg><span><strong>A cursor that looks right.</strong> The Mac's own cursor artwork, at the right size, at 120 Hz.</span></li>
-      </ul>
+      <h2>Gestures that&nbsp;behave.</h2>
+      <p class="lead">Two-finger scrolling with real momentum. Pinch to zoom in Figma, Photoshop and Maps, delivered to macOS as genuine magnify gestures.</p>
+      <dl class="notes">
+        <div><dt>Scroll phases and momentum</dt><dd>Tuned against a MacBook trackpad, so flicks coast and stop the way you expect.</dd></div>
+        <div><dt>Pinch is a real magnify event</dt><dd>Apps that zoom on a MacBook zoom here. If a macOS update ever changes that, a Control+scroll fallback is one switch away.</dd></div>
+        <div><dt>A cursor that looks right</dt><dd>The Mac's own cursor artwork, at the right size, at 120&nbsp;Hz.</dd></div>
+      </dl>
     </div>
     <div class="media">
-      <div class="device">
-        <!-- Real clip slot: assets/video/gestures.mp4 (+ .mov), 10-20 s screen recording of scroll + pinch. Swap this <img> for a muted, looping <video> with the same class and poster. -->
-        <img class="device-screen" src="/assets/img/scene-pinch.svg" alt="A design canvas mid-pinch inside Mimac, with two touch points spreading apart" width="1376" height="1032" loading="lazy">
-        <img class="device-frame" src="/assets/img/ipad-frame.svg" alt="" width="1600" height="1344" loading="lazy">
-      </div>
+      <div class="duet duet-v" data-duet aria-hidden="true"><i class="pane pane-cobalt"></i><i class="pane pane-coral"><i class="pane-both"></i></i></div>
+      <div class="pad pinch" role="img" aria-label="Two fingers spreading apart on the iPad zoom into a picture on the Mac"><img src="/assets/video/mimac.webp" alt="" width="1376" height="1032" loading="lazy"><i class="tip tip-a"></i><i class="tip tip-b"></i></div>
     </div>
   </div>
 </section>
 
-<!-- ===== Apple Pencil markup ===== -->
-<section class="section">
-  <div class="wrap split">
+<!-- ===== Apple Pencil ===== -->
+<section class="scene scene-rev" id="pencil" data-scene>
+  <div class="wide scene-grid">
     <div class="copy">
       <p class="eyebrow">Apple Pencil</p>
-      <h2>Mark up your Mac's screen.</h2>
-      <p class="lead">Put the Pencil on the glass and the picture pauses under your ink. Circle the bug, arrow the button, write the note. One tap copies the whole thing as an annotated screenshot, on your iPad's clipboard and the Mac's at the same moment. It works on iPhone Duo too.</p>
-      <ul class="feature-list">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 3.5l5 5L9 20H4v-5z"/><path d="M13.5 5.5l5 5"/></svg><span><strong>The screen holds still while you draw.</strong> Ink on a moving screen stops meaning anything a second later, so the frame you drew on is the frame you keep.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="12" height="15" rx="2"/><path d="M15 21H5a2 2 0 0 1-2-2V7"/></svg><span><strong>One tap, both clipboards.</strong> Paste it into a message, a ticket, or straight into the AI assistant running on the Mac.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg><span><strong>Nothing else changes.</strong> Only the Pencil draws: fingers, the trackpad and the pointer keep driving the Mac exactly as before, and your palm can rest on the glass.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg><span><strong>Pen, highlighter, eraser, undo.</strong> The markup tools you already know, over a live Mac desktop.</span></li>
-      </ul>
+      <h2>Mark up your Mac's&nbsp;screen.</h2>
+      <p class="lead">Put the Pencil on the glass and the picture pauses under your ink. Circle the bug, arrow the button, write the note. One tap copies the annotated screenshot to the iPad and the Mac at the same moment.</p>
+      <dl class="notes">
+        <div><dt>The screen holds still while you draw</dt><dd>The frame you drew on is the frame you keep.</dd></div>
+        <div><dt>One tap, both clipboards</dt><dd>Paste it into a message, a ticket, or straight into the AI assistant running on the Mac.</dd></div>
+        <div><dt>Only the Pencil draws</dt><dd>Fingers, the trackpad and the pointer keep driving the Mac, and your palm can rest on the glass. Pen, highlighter, eraser and undo are the ones you know.</dd></div>
+      </dl>
     </div>
     <div class="media">
-      <div class="device">
-        <img class="device-screen" src="/assets/img/shots/markup@1x.webp" srcset="/assets/img/shots/markup@1x.webp 1032w, /assets/img/shots/markup@2x.webp 2064w" sizes="(max-width: 860px) 77vw, 430px" alt="Red Apple Pencil ink underlining a headline and circling a picture on the Mac's screen, with the Copy Screenshot bar at the top" width="1376" height="1032" loading="lazy">
-        <img class="device-frame" src="/assets/img/ipad-frame.svg" alt="" width="1600" height="1344" loading="lazy">
-      </div>
+      <div class="duet duet-v" data-duet aria-hidden="true"><i class="pane pane-cobalt"></i><i class="pane pane-coral"><i class="pane-both"></i></i></div>
+      <div class="pad"><video data-clip="3.9,10.1" muted playsinline preload="none" poster="/assets/video/pencil.webp" width="1376" height="1032" aria-label="Apple Pencil circles a page number, writes the word gold, and copies the screenshot"><source src="/assets/video/mimac-small.mp4" type="video/mp4" media="(max-width: 700px)"><source src="/assets/video/mimac.mp4" type="video/mp4"></video></div>
     </div>
   </div>
 </section>
 
 <!-- ===== Pixel-perfect, 120 fps ===== -->
-<section class="section">
-  <div class="section-head">
+<section class="exact" id="pixels" data-scene>
+  <div class="big-head">
     <p class="eyebrow">Pixel-perfect, 120 fps</p>
-    <h2>The iPad Pro is the best display your Mac mini never had.</h2>
-    <p class="lead">Mimac creates a virtual display on your Mac at your iPad's exact native resolution: 2752&times;2064 on the 13-inch iPad Pro, 2420&times;1668 on the 11-inch. Your Mac renders <em>for</em> your iPad, pixel for pixel. No scaling, no soft text. Nothing is plugged into the Mac to make that happen: no HDMI dummy plug, and no generic 1080p stand-in display.</p>
+    <h2>The iPad Pro is the best display your Mac&nbsp;mini never&nbsp;had.</h2>
+    <p class="lead">Mimac creates a virtual display on your Mac at your iPad's exact native resolution: 2752&times;2064 on the 13-inch iPad Pro, 2420&times;1668 on the 11-inch. Nothing is plugged into the Mac to make that happen. No HDMI dummy plug, and no 1080p stand-in.</p>
   </div>
-  <div class="wrap">
-    <svg class="diagram" viewBox="0 0 1120 300" role="img" aria-labelledby="dg1" style="max-width:900px;margin:0 auto">
-      <title id="dg1">The Mac renders a 2752 by 2064 display and the iPad shows every one of those pixels, one to one, at 120 Hz</title>
-      <defs>
-        <pattern id="px" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="none" stroke="#8FC0FF" stroke-opacity="0.32" stroke-width="0.6"/></pattern>
-        <pattern id="px2" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="none" stroke="#FFAB93" stroke-opacity="0.32" stroke-width="0.6"/></pattern>
-        <linearGradient id="to" gradientUnits="userSpaceOnUse" x1="410" y1="0" x2="704" y2="0"><stop stop-color="#8FC0FF"/><stop offset="1" stop-color="#FFAB93"/></linearGradient>
-      </defs>
-      <g font-family="-apple-system, 'SF Pro Text', Inter, system-ui, sans-serif">
-        <rect x="20" y="30" width="360" height="180" rx="16" fill="#2F1A71" stroke="#5239A0"/>
-        <rect x="60" y="60" width="280" height="120" rx="6" fill="#160840" stroke="#6E57BD"/>
-        <rect x="60" y="60" width="280" height="120" rx="6" fill="url(#px)"/>
-        <text x="200" y="128" text-anchor="middle" fill="#FFFFFF" font-size="26" font-weight="700" letter-spacing="-1">2752 &#215; 2064</text>
-        <text x="200" y="250" text-anchor="middle" fill="#DCD3F1" font-size="17">Your Mac renders a display this size</text>
-        <path d="M410 120h290" stroke="url(#to)" stroke-width="2" stroke-dasharray="6 6"/>
-        <path d="M690 108l14 12-14 12" fill="none" stroke="#FFAB93" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        <text x="555" y="100" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="600" letter-spacing="1">HEVC, 120 Hz</text>
-        <text x="555" y="150" text-anchor="middle" fill="#BCAEE0" font-size="14">1 pixel in = 1 pixel out</text>
-        <rect x="740" y="30" width="360" height="180" rx="16" fill="#2F1A71" stroke="#5239A0"/>
-        <rect x="780" y="60" width="280" height="120" rx="6" fill="#160840" stroke="#6E57BD"/>
-        <rect x="780" y="60" width="280" height="120" rx="6" fill="url(#px2)"/>
-        <text x="920" y="128" text-anchor="middle" fill="#FFFFFF" font-size="26" font-weight="700" letter-spacing="-1">2752 &#215; 2064</text>
-        <text x="920" y="250" text-anchor="middle" fill="#DCD3F1" font-size="17">Your 13-inch iPad Pro shows every pixel</text>
-      </g>
-    </svg>
-    <div class="cards" style="margin-top:3rem">
-      <div class="card">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>
-        <h3>120 fps, end to end</h3>
-        <p>Capture, encode, decode and display are all pinned to 120. On your local network, motion on the iPad matches motion on the Mac. Over the internet it depends on your connection.</p>
-      </div>
-      <div class="card">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-        <h3>Text as sharp as the desk</h3>
-        <p>Because the Mac draws at your iPad's resolution, there is no resampling step. Menus, code and type look the way they do on a Studio Display.</p>
-      </div>
-      <div class="card">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
-        <h3>Thirty tuning controls</h3>
-        <p>Bitrate, scroll momentum, pinch delivery, prediction and more, all adjustable in the app. The defaults are tuned for a Mac mini on Wi-Fi 6; the rest is yours.</p>
-      </div>
-    </div>
+  <div class="exact-stage" role="img" aria-label="The Mac renders a 2752 by 2064 display and the iPad shows every one of those pixels, one to one">
+    <div class="duet duet-exact" aria-hidden="true"><i class="pane pane-cobalt"><b>Your iPad shows<br>2752 &times; 2064</b></i><i class="pane pane-coral"><b>Your Mac renders<br>2752 &times; 2064</b><i class="pane-both"></i></i></div>
+    <p class="exact-one" aria-hidden="true">1:1</p>
+  </div>
+  <div class="wide thirds">
+    <div><h3>120 fps, end to end</h3><p>Capture, encode, decode and display are all pinned to 120. On your local network, motion on the iPad matches motion on the Mac. Over the internet it depends on your connection.</p></div>
+    <div><h3>Text as sharp as the desk</h3><p>The Mac draws at your iPad's resolution, so there is no resampling step. Menus, code and type look the way they do on a Studio Display.</p></div>
+    <div><h3>Thirty tuning controls</h3><p>Bitrate, scroll momentum, pinch delivery, prediction and more, all adjustable in the app. The defaults are tuned for a Mac mini on Wi-Fi 6.</p></div>
   </div>
 </section>
 
 <!-- ===== Two desktops ===== -->
-<section class="section section-alt">
-  <div class="section-head">
+<section class="two" id="two-desktops" data-scene>
+  <div class="big-head">
     <p class="eyebrow">Two desktops, one Mac</p>
-    <h2>Plug a monitor into the iPad and your Mac spreads across both.</h2>
-    <p class="lead">The monitor does not mirror the iPad. It is a second Mac desktop with its own resolution and shape, and it shows up in System Settings as its own display. Drag a window off the edge of the iPad screen and it keeps going onto the monitor.</p>
+    <h2>Plug a monitor into the iPad, and your Mac spreads across&nbsp;both.</h2>
+    <p class="lead">The monitor is a second Mac desktop with its own resolution and shape, and it shows up in System Settings as its own display. Drag a window off the edge of the iPad and it keeps going.</p>
   </div>
-  <div class="wrap">
-    <div class="cards">
-      <div class="card">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="9" height="11" rx="1.5"/><rect x="13" y="7" width="9" height="7" rx="1.5"/><path d="M6.5 19h3M17.5 16v3"/></svg>
-        <h3>Both screens are live</h3>
-        <p>Each one gets its own capture, encoder and frame queue over the same encrypted connection. Ultrawide, portrait, Retina or not: the Mac desktop takes the shape of the screen it lands on instead of being letterboxed into the iPad's.</p>
-      </div>
-      <div class="card">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18"/><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>
-        <h3>Drag across the seam</h3>
-        <p>Tell Mimac whether the monitor sits left, right, above or below and the pointer crosses at the right edge. A drag that starts on one desktop finishes on the other without letting go of what it is holding. Control&#8209;Shift&#8209;M throws the front window across without touching the mouse.</p>
-      </div>
-      <div class="card">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M8.5 10.5l2.5 2.5 4.5-4.5"/></svg>
-        <h3>Or pick a different Mac screen</h3>
-        <p>If your Mac already drives monitors of its own, Control&#8209;Shift&#8209;D lists them alongside the iPad-sized virtual one and puts whichever you choose on the iPad. Your windows stay where you left them.</p>
-      </div>
-    </div>
-    <p class="footnote" style="margin-top:2rem">One monitor on the iPad, in any of the four positions. Mimac does not yet work out the arrangement for you, and it does not remember a layout between sessions.</p>
+  <div class="seam" role="img" aria-label="A window sliding from the Mac desktop on an iPad to a second Mac desktop on the monitor beside it">
+    <div class="seam-pad"><img src="/assets/video/mimac.webp" alt="" width="1376" height="1032" loading="lazy"><i class="win"><img src="/assets/img/duo/terminal.webp" alt="" width="999" height="867" loading="lazy"></i></div>
+    <div class="seam-mon"><img src="/assets/img/duo/monitor.webp" alt="" width="1300" height="710" loading="lazy"><i class="win"><img src="/assets/img/duo/terminal.webp" alt="" width="999" height="867" loading="lazy"></i></div>
+  </div>
+  <div class="wide thirds">
+    <div><h3>Both screens are live</h3><p>Each one gets its own capture, encoder and frame queue over the same encrypted connection. Ultrawide, portrait, Retina or not, the Mac desktop takes the shape of the screen it lands on.</p></div>
+    <div><h3>Drag across the seam</h3><p>Tell Mimac whether the monitor sits left, right, above or below and the pointer crosses at the right edge. Control&#8209;Shift&#8209;M throws the front window across without touching the mouse.</p></div>
+    <div><h3>Or pick a different Mac screen</h3><p>If your Mac already drives monitors of its own, Control&#8209;Shift&#8209;D lists them alongside the iPad-sized virtual one and puts whichever you choose on the iPad.</p></div>
   </div>
 </section>
 
-<!-- ===== Sound and voice ===== -->
-<section class="section">
-  <div class="wrap split">
+<!-- ===== Sound, voice, camera ===== -->
+<section class="scene" id="camera" data-scene>
+  <div class="wide scene-grid">
     <div class="copy">
       <p class="eyebrow">Sound, voice and camera</p>
-      <h2>Your audio, your voice, your camera.</h2>
-      <p class="lead">On your own network your Mac's sound arrives as 48 kHz PCM, uncompressed. In the other direction, the microphone on your iPad or iPhone appears on the Mac as an input device called Mimac Microphone, and the front camera appears as a webcam called Mimac Camera.</p>
-      <ul class="feature-list">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg><span><strong>Your camera becomes the Mac's webcam.</strong> FaceTime, Zoom, Meet and Safari pick it up like any other camera, at 1080p and 30 fps. Useful on a Mac mini or Mac Studio, which has no camera at all. It opens only while a Mac app is using it, and Mimac needs to be on screen.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg><span><strong>Dictation apps just work.</strong> Wispr Flow, OpenWhispr and macOS dictation hear you exactly as they do at your desk, because they see a real microphone.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3M9 21h6"/></svg><span><strong>The Magic Keyboard's dictation key works too.</strong> With a hardware keyboard attached, what you say arrives on the Mac as typed text.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 012-2h2M16 4h2a2 2 0 012 2v2M20 16v2a2 2 0 01-2 2h-2M8 20H6a2 2 0 01-2-2v-2"/><path d="M9 12h6"/></svg><span><strong>Optional, and honest about it.</strong> Mimac Microphone is an audio driver, installed only if you tick it in the Mac installer. Skip it and everything else still works.</span></li>
-      </ul>
+      <h2>Your audio, your voice, your&nbsp;camera.</h2>
+      <p class="lead">On your own network your Mac's sound arrives as 48&nbsp;kHz PCM, uncompressed. In the other direction, the Mac gets two new devices: Mimac Microphone and Mimac Camera. Both are on your iPad or iPhone.</p>
+      <dl class="notes">
+        <div><dt>Your camera becomes the Mac's webcam</dt><dd>FaceTime, Zoom, Meet and Safari pick it up like any other camera, at 1080p and 30&nbsp;fps. A Mac mini or Mac Studio has none of its own. It opens only while a Mac app is using it, and Mimac needs to be on screen.</dd></div>
+        <div><dt>Dictation apps just work</dt><dd>Wispr Flow, OpenWhispr and macOS dictation hear you as they do at your desk, because they see a real microphone. The Magic Keyboard's dictation key works too.</dd></div>
+        <div><dt>The microphone is optional</dt><dd>Mimac Microphone is an audio driver, installed only if you tick it in the Mac installer. Everything else works without it.</dd></div>
+      </dl>
     </div>
     <div class="media">
-      <div class="device">
-        <img class="device-screen" src="/assets/img/scene-dictation.svg" alt="A text editor receiving dictated text inside Mimac, with Mimac Microphone selected as the Mac's input device" width="1376" height="1032" loading="lazy">
-        <img class="device-frame" src="/assets/img/ipad-frame.svg" alt="" width="1600" height="1344" loading="lazy">
-      </div>
+      <div class="duet duet-v" data-duet aria-hidden="true"><i class="pane pane-cobalt"></i><i class="pane pane-coral"><i class="pane-both"></i></i></div>
+      <div class="pad"><video data-clip="30.3,34.9" data-rate="0.85" muted playsinline preload="none" poster="/assets/video/camera.webp" width="1376" height="1032" aria-label="A FaceTime call on the Mac with Mimac Camera and Mimac Microphone chosen in its Video menu"><source src="/assets/video/mimac-small.mp4" type="video/mp4" media="(max-width: 700px)"><source src="/assets/video/mimac.mp4" type="video/mp4"></video></div>
     </div>
   </div>
 </section>
 
 <!-- ===== Headless Mac minis and agent boxes ===== -->
-<section class="section section-alt" id="headless">
-  <div class="wrap split split-rev">
+<section class="scene scene-rev" id="headless" data-scene>
+  <div class="wide scene-grid">
     <div class="copy">
-      <p class="eyebrow">Made for headless Mac minis and agent boxes</p>
-      <h2>The Mac in the closet, finally usable.</h2>
-      <p class="lead">A Mac mini running Claude Code, Cursor or a build farm does not need a monitor. It needs a way to check in that feels like sitting down at it.</p>
-      <ul class="feature-list">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v9M6.3 6.3a8 8 0 1011.4 0"/></svg><span><strong>Comes back after a restart.</strong> With automatic login on, the Mac logs itself in and Mimac Connect starts with it. Needs FileVault off.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 012-2h2M16 4h2a2 2 0 012 2v2M20 16v2a2 2 0 01-2 2h-2M8 20H6a2 2 0 01-2-2v-2"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg><span><strong>Screenshot to the Mac's clipboard.</strong> Drag a rectangle on the glass and it lands on your Mac's clipboard, ready to paste into Claude, Cursor or ChatGPT. Double-tap for a quick snapshot of an area.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 11-2.3-5.7M20 4v5h-5"/></svg><span><strong>Instant resume.</strong> Switch to another app and back, and you are reconnected without a reconnect dance. Wi-Fi blips are absorbed, not surfaced.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v5M15 2v5M7 7h10v3a5 5 0 01-10 0z"/><path d="M12 15v6"/><path d="M3 3l18 18"/></svg><span><strong>No HDMI dummy plug.</strong> A headless Mac usually needs one before it will behave as though a monitor is attached. Mimac Connect creates the display in software, at your iPad's exact size or shaped for your iPhone, so the HDMI port stays empty.</span></li>
-      </ul>
-      <p style="margin-top:1.5rem"><a href="/guides/mac-mini-for-ai-agents/">Read the guide: a Mac mini for AI agents &rarr;</a></p>
+      <p class="eyebrow">Headless Mac minis and agent boxes</p>
+      <h2>The Mac in the closet, finally&nbsp;usable.</h2>
+      <p class="lead">A Mac mini running Codex, Claude Code, Cursor or a build farm does not need a monitor. It needs a way to check in that feels like sitting down at it.</p>
+      <dl class="notes">
+        <div><dt>Screenshot to the Mac's clipboard</dt><dd>Drag a rectangle on the glass and it is ready to paste into Codex, Claude, Cursor or ChatGPT. Double-tap for a quick snapshot of an area.</dd></div>
+        <div><dt>Instant resume</dt><dd>Switch to another app and back, and you are already connected. Wi-Fi blips are absorbed.</dd></div>
+        <div><dt>Comes back after a restart</dt><dd>With automatic login on, the Mac logs itself in and Mimac Connect starts with it. Needs FileVault off.</dd></div>
+        <div><dt>No HDMI dummy plug</dt><dd>Mimac Connect creates the display in software, at your iPad's exact size or shaped for your iPhone, so the HDMI port stays empty.</dd></div>
+      </dl>
+      <p class="more"><a href="/guides/mac-mini-for-ai-agents/">Read the guide: a Mac mini for AI agents</a></p>
     </div>
     <div class="media">
-      <div class="device">
-        <!-- Real clip slot: assets/video/resume.mp4 (+ .mov), 10-20 s, switch away from Mimac and back. -->
-        <img class="device-screen" src="/assets/img/scene-agents.svg" alt="Two terminals and a chat window inside Mimac, with a screenshot rectangle being dragged over the terminal" width="1376" height="1032" loading="lazy">
-        <img class="device-frame" src="/assets/img/ipad-frame.svg" alt="" width="1600" height="1344" loading="lazy">
-      </div>
+      <div class="duet duet-v" data-duet aria-hidden="true"><i class="pane pane-cobalt"></i><i class="pane pane-coral"><i class="pane-both"></i></i></div>
+      <div class="pad"><video data-clip="12.4,24" data-rate="1.15" muted playsinline preload="none" poster="/assets/video/agent.webp" width="1376" height="1032" aria-label="Codex reading a marked-up screenshot in Terminal and changing a web page"><source src="/assets/video/mimac-small.mp4" type="video/mp4" media="(max-width: 700px)"><source src="/assets/video/mimac.mp4" type="video/mp4"></video></div>
     </div>
   </div>
 </section>
 
-<!-- ===== Away from home ===== -->
-<section class="section">
-  <div class="wrap split">
-    <div class="copy">
+<!-- ===== Away from home, and slow connections ===== -->
+<section class="pair" data-scene>
+  <div class="wide pair-grid">
+    <article class="leaf leaf-coral" id="away">
       <p class="eyebrow">Away from home</p>
-      <h2>No relay. Just your Mac.</h2>
-      <p class="lead">Mimac has no servers. Your Mac works out every way it can be reached and hands that list to your paired devices: the local network, its own name, an IPv6 address, a port it asks your router to open. Every connection tries them together and uses whichever answers first. Nothing to type, nothing to forward by hand.</p>
-      <ul class="feature-list">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg><span><strong>Nothing to set up.</strong> Your Mac keeps that list current on its own, so your iPad or iPhone finds it at home, at a friend's place or on hotel Wi-Fi without you changing a setting. Some networks refuse direct connections, mostly mobile hotspots and routers with port mapping turned off, and there is a way around that.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg><span><strong>Encrypted on every path.</strong> Pairing is a one-time six-digit code shown on the Mac. Keys are kept in the Keychain on your iPad or iPhone and, on the Mac, in a file only your user account can read.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg><span><strong>Frame rate on the road depends on your connection.</strong> Mimac measures the link and walks bitrate, frame rate and error correction down to whatever it can actually carry, backing off fast on packet loss and recovering slowly. Your settings are the ceiling, not the target. 120 fps is a local-network figure. We say so.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2"/><path d="M5 11v2"/></svg><span><strong>Battery saver for the long haul.</strong> Turn it on and a session left idle drops to a few frames a second instead of full rate. A video or a progress bar still moves, just cheaply, and any touch restores full rate at once. Off by default, and a pill says so whenever it is working, because a screen that quietly stops being live is worse than one that costs battery.</span></li>
-      </ul>
-      <p style="margin-top:1.5rem"><a href="/guides/remote-mac-with-tailscale/">If your network blocks direct connections &rarr;</a></p>
-    </div>
-    <div class="media">
-      <svg class="diagram" viewBox="0 0 560 360" role="img" aria-labelledby="dg2">
-        <title id="dg2">Your iPad or iPhone and the Mac connect directly on the local network, or straight over the internet through a port the Mac asks the router to open. There are no Mimac servers.</title>
-        <defs><linearGradient id="link" gradientUnits="userSpaceOnUse" x1="180" y1="0" x2="380" y2="0"><stop stop-color="#FFAB93"/><stop offset="1" stop-color="#8FC0FF"/></linearGradient></defs>
-        <g font-family="-apple-system, 'SF Pro Text', Inter, system-ui, sans-serif">
-          <rect x="30" y="90" width="150" height="112" rx="14" fill="#2F1A71" stroke="#FFAB93"/>
-          <rect x="44" y="102" width="122" height="88" rx="6" fill="#160840"/>
-          <rect x="52" y="110" width="106" height="8" rx="2" fill="#5239A0"/>
-          <rect x="52" y="124" width="60" height="50" rx="4" fill="#3C248A"/>
-          <rect x="118" y="124" width="40" height="50" rx="4" fill="#3C248A"/>
-          <text x="105" y="236" text-anchor="middle" fill="#DCD3F1" font-size="15">iPad or iPhone, anywhere</text>
-          <rect x="380" y="118" width="150" height="56" rx="14" fill="#2F1A71" stroke="#8FC0FF"/>
-          <circle cx="400" cy="146" r="3" fill="#8FC0FF"/>
-          <text x="455" y="236" text-anchor="middle" fill="#DCD3F1" font-size="15">Mac mini at home</text>
-          <path d="M180 146C250 146 250 146 280 146S310 146 380 146" fill="none" stroke="url(#link)" stroke-width="3"/>
-          <path d="M180 146C250 146 250 146 280 146S310 146 380 146" fill="none" stroke="url(#link)" stroke-opacity="0.25" stroke-width="14"/>
-          <rect x="225" y="126" width="110" height="40" rx="20" fill="#2B0F73" stroke="#FFFFFF" stroke-opacity="0.5"/>
-          <text x="280" y="151" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="600">encrypted</text>
-          <text x="280" y="290" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="600">Local network, or straight over the internet</text>
-          <text x="280" y="316" text-anchor="middle" fill="#BCAEE0" font-size="14">No Mimac servers. No account. Nothing to sign up for.</text>
-        </g>
-      </svg>
-    </div>
-  </div>
-</section>
-
-<!-- ===== Slow connections ===== -->
-<section class="section section-alt" id="slow-connections">
-  <div class="wrap split split-rev">
-    <div class="copy">
+      <h2>No relay. Just your&nbsp;Mac.</h2>
+      <p class="lead">Mimac has no servers. Your Mac works out every way it can be reached and hands that list to your paired devices. Every connection tries them together and uses whichever answers first.</p>
+      <svg class="route" viewBox="0 0 520 150" role="img" aria-labelledby="dg2"><title id="dg2">Your iPad or iPhone and the Mac connect directly, encrypted, with no Mimac servers in between.</title>
+        <path class="route-line" d="M136 66H384"/><path class="route-go" d="M136 66H384"/><path class="route-back" d="M384 66H136"/>
+        <rect x="16" y="20" width="120" height="92" rx="12"/><rect class="dim-fill" x="26" y="30" width="100" height="72" rx="5"/>
+        <rect x="384" y="42" width="120" height="48" rx="14"/><circle cx="402" cy="66" r="3.5"/>
+        <rect class="chip" x="206" y="47" width="108" height="38" rx="19"/><text x="260" y="71.500">encrypted</text>
+        <text class="cap" x="76" y="140">iPad or iPhone</text><text class="cap" x="444" y="140">Your Mac</text></svg>
+      <dl class="notes">
+        <div><dt>Nothing to set up</dt><dd>The local network, the Mac's own name, an IPv6 address, a port it asks your router to open: the list stays current on its own. Some networks refuse direct connections, mostly mobile hotspots and routers with port mapping turned off.</dd></div>
+        <div><dt>Encrypted on every path</dt><dd>Pairing is a one-time six-digit code shown on the Mac. Keys stay in the Keychain on your iPad or iPhone and, on the Mac, in a file only your user account can read.</dd></div>
+        <div><dt>Battery saver for the long haul</dt><dd>Turn it on and an idle session drops to a few frames a second. Any touch restores full rate at once.</dd></div>
+      </dl>
+      <p class="more"><a href="/guides/remote-mac-with-tailscale/">If your network blocks direct connections</a></p>
+    </article>
+    <article class="leaf leaf-cobalt" id="slow-connections">
       <p class="eyebrow">Slow connections</p>
-      <h2>Built for slow links, too.</h2>
-      <p class="lead">Away from your own network, Mimac changes how it sends everything. It measures what the link can carry and spends it on what you are looking at.</p>
-      <ul class="feature-list">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/></svg><span><strong>The picture first, then the polish.</strong> When the screen changes, a lighter version arrives at once and sharpens as soon as it holds still, so a new page does not stall the pointer.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg><span><strong>Sound that leaves room for video.</strong> Your Mac's sound and your microphone are compressed to a fraction of their size away from home, and sent uncompressed on your own network.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0114-5.3M20 12a8 8 0 01-14 5.3M18 3v4h-4M6 21v-4h4"/></svg><span><strong>Lost data is repaired, not shown.</strong> Missing pieces are rebuilt or sent again before you see a broken frame.</span></li>
-      </ul>
-    </div>
-    <div class="media">
-      <svg class="diagram" viewBox="0 0 560 360" role="img" aria-labelledby="dg3">
-        <title id="dg3">Bandwidth used by sound. Your Mac's sound takes about 1.6 megabits per second on your own network and about 0.3 away from it. Your microphone takes about 0.8 and about 0.15.</title>
-        <g font-family="-apple-system, 'SF Pro Text', Inter, system-ui, sans-serif">
-          <text x="30" y="44" fill="#FFFFFF" font-size="16" font-weight="600">Bandwidth sound needs, in Mbps</text>
-          <text x="30" y="92" fill="#DCD3F1" font-size="15">Your Mac's sound</text>
-          <rect x="30" y="104" width="420" height="22" rx="6" fill="#5239A0"/><text x="462" y="121" fill="#DCD3F1" font-size="15">1.6</text>
-          <rect x="30" y="134" width="70" height="22" rx="6" fill="#FFAB93"/><text x="112" y="151" fill="#FFAB93" font-size="15" font-weight="600">0.3</text>
-          <text x="30" y="204" fill="#DCD3F1" font-size="15">Your microphone</text>
-          <rect x="30" y="216" width="210" height="22" rx="6" fill="#5239A0"/><text x="252" y="233" fill="#DCD3F1" font-size="15">0.8</text>
-          <rect x="30" y="246" width="39" height="22" rx="6" fill="#FFAB93"/><text x="81" y="263" fill="#FFAB93" font-size="15" font-weight="600">0.15</text>
-          <rect x="30" y="306" width="14" height="14" rx="4" fill="#5239A0"/><text x="52" y="318" fill="#DCD3F1" font-size="14">On your network, uncompressed</text>
-          <rect x="300" y="306" width="14" height="14" rx="4" fill="#FFAB93"/><text x="322" y="318" fill="#DCD3F1" font-size="14">Away from it</text>
-        </g>
-      </svg>
-    </div>
+      <h2>Built for slow links,&nbsp;too.</h2>
+      <p class="lead">Mimac measures what the link can carry and spends it on what you are looking at. Your settings are the ceiling. 120&nbsp;fps is a local-network figure.</p>
+      <svg class="rates" viewBox="0 0 520 150" role="img" aria-labelledby="dg3"><title id="dg3">Bandwidth used by sound. Your Mac's sound takes about 1.6 megabits per second on your own network and about 0.3 away from it. Your microphone takes about 0.8 and about 0.15.</title>
+        <text x="0" y="16">Your Mac's sound</text><rect class="r1" x="0" y="26" width="430" height="16" rx="8"/><text x="442" y="40">1.6</text><rect class="r2" x="0" y="46" width="81" height="16" rx="8"/><text x="93" y="60">0.3 Mbps away from home</text>
+        <text x="0" y="96">Your microphone</text><rect class="r1" x="0" y="106" width="215" height="16" rx="8"/><text x="227" y="120">0.8</text><rect class="r2" x="0" y="126" width="40" height="16" rx="8"/><text x="52" y="140">0.15 Mbps away from home</text></svg>
+      <dl class="notes">
+        <div><dt>The picture first, then the polish</dt><dd>When the screen changes, a lighter version arrives at once and sharpens as soon as it holds still, so a new page does not stall the pointer.</dd></div>
+        <div><dt>Sound that leaves room for video</dt><dd>Your Mac's sound and your microphone are compressed to a fraction of their size away from home, and sent uncompressed on your own network.</dd></div>
+        <div><dt>Lost data is repaired</dt><dd>Missing pieces are rebuilt or sent again before you see a broken frame.</dd></div>
+      </dl>
+    </article>
   </div>
 </section>
 
 <!-- ===== Apple Vision Pro ===== -->
-<section class="section" id="vision-pro">
-  <div class="wrap split">
+<section class="scene scene-rev" id="vision-pro" data-scene>
+  <div class="wide scene-grid">
     <div class="copy">
       <p class="eyebrow">With Apple Vision Pro</p>
-      <h2>Your Mac in the headset. Your iPad at your hands.</h2>
+      <h2>Your Mac in the headset. Your iPad at your&nbsp;hands.</h2>
       <p class="lead">Start Mac Virtual Display on Apple Vision Pro and Mimac turns your iPad and Magic Keyboard into the keyboard and trackpad for it. It switches over by itself.</p>
-      <ul class="feature-list">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg><span><strong>Every key and gesture.</strong> Shortcuts, scrolling and pinch all go to the Mac you see in the headset. Option+Tab switches its apps.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l14 8-6 2-2 6z"/></svg><span><strong>A steady pointer.</strong> Mimac evens out the small delays Wi-Fi adds, so the pointer glides across a very large display.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14l-5-5 5-5M4 9h10a6 6 0 010 12h-3"/></svg><span><strong>Take the headset off and carry on.</strong> When Mac Virtual Display stops, your Mac's screen comes back to the iPad.</span></li>
-      </ul>
-      <p class="small dim" style="margin-top:1.25rem">An iPhone works too, with its screen as the trackpad and its own keyboard. There is nothing to install on Apple Vision Pro.</p>
+      <dl class="notes">
+        <div><dt>Every key and gesture</dt><dd>Shortcuts, scrolling and pinch all go to the Mac you see in the headset. Option+Tab switches its apps.</dd></div>
+        <div><dt>A steady pointer</dt><dd>Mimac evens out the small delays Wi-Fi adds, so the pointer glides across a very large display.</dd></div>
+        <div><dt>Take the headset off and carry on</dt><dd>When Mac Virtual Display stops, your Mac's screen comes back to the iPad. An iPhone works too, with its screen as the trackpad.</dd></div>
+      </dl>
     </div>
-    <div class="media">
-      <svg class="diagram" viewBox="0 0 560 360" role="img" aria-labelledby="dg4">
-        <title id="dg4">The Mac's desktop floats large in Apple Vision Pro while the iPad and its keyboard below send keys and trackpad gestures to it.</title>
-        <g font-family="-apple-system, 'SF Pro Text', Inter, system-ui, sans-serif">
-          <rect x="60" y="24" width="440" height="190" rx="18" fill="#8FC0FF" fill-opacity="0.08" stroke="#8FC0FF"/>
-          <rect x="82" y="52" width="230" height="138" rx="8" fill="#2F1A71" stroke="#6E57BD"/>
-          <rect x="328" y="52" width="150" height="82" rx="8" fill="#2F1A71" stroke="#6E57BD"/>
-          <rect x="98" y="72" width="120" height="7" rx="3" fill="#6E57BD"/><rect x="98" y="90" width="170" height="7" rx="3" fill="#5239A0"/><rect x="98" y="108" width="140" height="7" rx="3" fill="#5239A0"/><rect x="98" y="126" width="90" height="7" rx="3" fill="#5239A0"/>
-          <text x="403" y="166" text-anchor="middle" fill="#DCD3F1" font-size="14">Your Mac, in</text><text x="403" y="184" text-anchor="middle" fill="#DCD3F1" font-size="14">Apple Vision Pro</text>
-          <path d="M280 268V222" fill="none" stroke="#FFAB93" stroke-width="3" stroke-linecap="round"/><path d="M272 231l8-9 8 9" fill="none" stroke="#FFAB93" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-          <rect x="190" y="270" width="180" height="48" rx="10" fill="#2F1A71" stroke="#FFAB93"/>
-          <g fill="#5239A0"><rect x="202" y="279" width="156" height="6" rx="2"/><rect x="202" y="289" width="156" height="6" rx="2"/><rect x="252" y="300" width="56" height="11" rx="3"/></g>
-          <text x="280" y="344" text-anchor="middle" fill="#DCD3F1" font-size="15">iPad Pro and Magic Keyboard</text>
-        </g>
-      </svg>
+    <div class="media vision" role="img" aria-label="A wide, curved Mac desktop floats in Apple Vision Pro while the iPad and its keyboard below send keys and trackpad gestures to it">
+      <div class="vision-view"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i></div>
+      <div class="vision-deck"><i></i><i></i><i></i></div>
+      <p class="vision-cap">iPad Pro and Magic Keyboard</p>
     </div>
   </div>
 </section>
@@ -546,13 +491,15 @@
 </section>
 
 <!-- ===== Pricing ===== -->
-<section class="section hash-target" id="pricing">
+<section class="section hash-target" id="pricing" data-scene>
   <div class="section-head">
     <p class="eyebrow">Pricing</p>
     <h2>Free for 7 days. Then $49.99, once.</h2>
     <p class="lead">Try every feature on your own Mac and your own network. If Mimac earns its place, one purchase keeps it.</p>
   </div>
   <div class="wrap">
+    <div class="priced">
+    <div class="duet duet-price" data-duet aria-hidden="true"><i class="pane pane-cobalt"></i><i class="pane pane-coral"><i class="pane-both"></i></i></div>
     <div class="price-card">
       <p class="price">$49.99</p>
       <p class="price-sub">Once. No subscription and no account.</p>
@@ -565,6 +512,7 @@
       </ul>
       <a class="btn btn-lg" href="https://apps.apple.com/app/id6850418031">Download on the App Store</a>
       <p class="fine">Details on the <a href="/pricing/">pricing page</a>.</p>
+    </div>
     </div>
   </div>
 </section>
@@ -642,6 +590,22 @@
   </div>
 </section>
 
+<!-- ===== The two panes meet ===== -->
+<section class="meet" data-scene>
+  <svg class="meet-mark" viewBox="-60 -40 746 526" aria-hidden="true"><defs>
+    <linearGradient id="ma" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="242" y2="417"><stop stop-color="#FFAB93"/><stop offset="1" stop-color="#FF6B93"/></linearGradient>
+    <linearGradient id="mb" gradientUnits="userSpaceOnUse" x1="242" y1="0" x2="484" y2="417"><stop stop-color="#8FC0FF"/><stop offset="1" stop-color="#6F86FF"/></linearGradient>
+    <linearGradient id="mo" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="446"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1E6FF"/></linearGradient></defs>
+    <path class="mark-l" fill="url(#ma)" d="M0 223L0 192C0 85.96 85.96 0 192 0C298.04 0 384 85.96 384 192L384 418C384 433.46 371.46 446 356 446L270 446C254.54 446 242 433.46 242 418L242 192C242 164.39 219.61 142 192 142C164.39 142 142 164.39 142 192L142 418C142 433.46 129.46 446 114 446L28 446C12.54 446 0 433.46 0 418Z"/>
+    <path class="mark-r" fill="url(#mb)" d="M242 223L242 192C242 85.96 327.96 0 434 0C540.04 0 626 85.96 626 192L626 418C626 433.46 613.46 446 598 446L512 446C496.54 446 484 433.46 484 418L484 192C484 164.39 461.61 142 434 142C406.39 142 384 164.39 384 192L384 418C384 433.46 371.46 446 356 446L270 446C254.54 446 242 433.46 242 418Z"/>
+    <path class="mark-o" fill="url(#mo)" d="M384 192L384 418C384 433.46 371.46 446 356 446L270 446C254.54 446 242 433.46 242 418L242 192C242 131.85 269.66 78.15 313 43C356.34 78.15 384 131.85 384 192Z"/></svg>
+  <h2>Bring them together.</h2>
+  <div class="cta">
+    <a class="btn btn-lg" href="https://apps.apple.com/app/id6850418031">Download on the App Store</a>
+    <a class="btn btn-lg btn-ghost" href="/mac/">Get Mimac Connect for Mac</a>
+  </div>
+</section>
+
 </main>
 <footer class="footer">
   <div class="wrap">
@@ -684,6 +648,7 @@
         </ul>
       </div>
     </div>
+    <p class="shown">The picture books on the screens above are from <a href="https://storywish.ai/">Storywish, which makes personalized children's books</a> starring your own family. Storywish and Mimac are both made by Alo Stories Inc. The people on the video call are Storywish characters too. Film and pictures were made with the Mimac app, and waiting time is cut.</p>
     <div class="footer-bottom">
       <span>&copy; 2026 Alo Stories Inc. iPad, iPad Pro, iPhone, iPhone Duo, Mac, Mac mini, Mac Studio, macOS and Magic Keyboard are trademarks of Apple Inc. Mimac is not affiliated with Apple.</span>
       <span><a href="/press/">Engineered with Claude</a></span>
@@ -691,5 +656,6 @@
   </div>
 </footer>
 <script src="/assets/site.js?v=141a55f" defer></script>
+<script src="/assets/home.js?v=48da0b1" defer onerror="document.documentElement.classList.remove(&quot;js&quot;)"></script>
 </body>
 </html>
